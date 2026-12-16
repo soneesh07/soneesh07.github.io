@@ -1,180 +1,567 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dega Soneesh | RTL Design &amp; Verification</title>
-<meta name="description" content="Dega Soneesh, Electrical Engineering student at IIT Kharagpur seeking RTL design and design verification roles.">
+<meta name="description" content="Dega Soneesh, Electrical Engineering student at IIT Kharagpur seeking RTL design and design verification roles. UVM, SystemVerilog, CDC and RISC-V projects.">
+<meta name="theme-color" content="#0a1a2a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dega Soneesh | RTL Design &amp; Verification">
+<meta property="og:title" content="Dega Soneesh | RTL Design & Verification">
 <meta property="og:description" content="Electrical Engineering student at IIT Kharagpur. Projects in RTL design and verification.">
 <meta property="og:url" content="https://soneesh07.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101826'/%3E%3Cpath d='M4 22h6V10h6v12h6V10h6' fill='none' stroke='%23f4b740' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f0a500'/%3E%3Cstop offset='1' stop-color='%23e8743b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a1a2a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EDS%3C/text%3E%3C/svg%3E">
 <script>
-try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+(function(){var t='dark';try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')t=s}catch(e){}
+document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js';})();
 </script>
 <style>
-:root{--bg:#0f1222;--alt:#14182b;--card:#1a1f36;--text:#eef0f8;--muted:#a8adc6;--line:#2a3050;--accent:#a5a0ff;--on:#12102b;color-scheme:dark}
-:root[data-theme=light]{--bg:#fff;--alt:#f5f5fb;--card:#fff;--text:#17182b;--muted:#55586f;--line:#e2e3ef;--accent:#4b41c9;--on:#fff;color-scheme:light}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:7rem}
-body{background:var(--bg);color:var(--text);font:1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
-a{color:var(--accent);text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:66rem;margin:auto;padding:0 1.5rem}
-.skip{position:absolute;left:-999px}
-.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--bg);padding:.5rem}
-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;padding-block:.8rem}
-.name{margin-right:auto;font-weight:800;color:var(--text);text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}
-nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
-nav a:hover{color:var(--accent)}
-#theme{font:inherit;font-size:.85rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:.2rem .9rem;cursor:pointer}
-.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:2.5rem;padding-block:5.5rem}
-.intro{flex:1 1 22rem}
-.hi{color:var(--accent);font-weight:600;font-size:1.2rem}
-h1{font-size:clamp(2.6rem,8vw,4.5rem);line-height:1.1;letter-spacing:-.035em}
-.role{font-size:1.3rem;margin:.75rem 0}
-.lead{color:var(--muted);max-width:34rem;margin-bottom:2rem}
-.avatar{position:relative;width:clamp(9rem,28vw,17rem);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#6d63e8,#2f2a78);color:#fff;display:grid;place-items:center;font-size:clamp(3rem,9vw,5.5rem);font-weight:800;overflow:hidden;box-shadow:0 0 0 .6rem var(--card),0 1.5rem 3rem #0004}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{padding:.7rem 1.5rem;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--text);font-weight:600;transition:border-color .2s}
-.btn:hover{border-color:var(--accent)}
-.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
-section{padding-block:5rem}
-#about,#skills,#contact{background:var(--alt)}
-h2{font-size:2.1rem;letter-spacing:-.02em;margin-bottom:2rem;text-align:center}
-.about{max-width:42rem;text-align:center}
-.grid{display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
-article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 .5rem 1.5rem #0002;transition:transform .2s,border-color .2s}
-article:hover{transform:translateY(-4px);border-color:var(--accent)}
-.cover{display:grid;place-items:center;min-height:9rem;background:linear-gradient(135deg,#3b33a0,#6d63e8);color:#fff;font-size:2.4rem;font-weight:800}
-.body{display:flex;flex-direction:column;flex:1;gap:.9rem;padding:1.5rem}
-h3{font-size:1.25rem;line-height:1.35}
-.date,.muted{color:var(--muted);font-size:.9rem}
-ul.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
-.chips li{background:var(--alt);border:1px solid var(--line);border-radius:99px;padding:.1rem .8rem;font-size:.85rem}
-.body ul+a{margin-top:auto;font-weight:600}
-.points{padding-left:1.1rem;font-size:.95rem}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem}
-.skills div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
-.skills dt{font-weight:700;margin-bottom:.75rem}
-.timeline{max-width:42rem;margin:auto;border-left:3px solid var(--accent);padding-left:1.5rem}
-#contact .wrap{text-align:center}
-address{font-style:normal}
-footer{padding-block:2rem;text-align:center;color:var(--muted);font-size:.9rem}
-@media (max-width:40rem){.hero{padding-block:3rem;text-align:center}.actions{justify-content:center}.avatar{margin:auto}section{padding-block:3.5rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}article{transition:none}article:hover{transform:none}}
+/* Palette: Bronze Blueprint / Obsidian Ember / Sea Glass style dark base with amber-to-ember glow and a teal counter-accent */
+:root{
+ --bg:#0a1a2a;--bg2:#0e2236;--panel:rgba(23,50,74,.5);--panel2:rgba(23,50,74,.8);
+ --line:rgba(242,237,227,.12);--text:#f2ede3;--muted:#a3b5c4;
+ --a1:#f0a500;--a2:#e8743b;--teal:#4db6ac;--on:#0a1a2a;--glow:rgba(240,165,0,.28);
+ --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+ --r:16px;
+}
+[data-theme=light]{
+ --bg:#f2ede3;--bg2:#ebe4d6;--panel:rgba(255,255,255,.62);--panel2:rgba(255,255,255,.9);
+ --line:rgba(10,26,42,.14);--text:#0a1a2a;--muted:#455867;
+ --a1:#9a5f00;--a2:#c2512a;--teal:#1d756d;--on:#fff;--glow:rgba(194,81,42,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--font);overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+section{padding:84px 0 20px;position:relative}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;margin-bottom:10px}
+.eyebrow{font:600 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a1);margin:0 0 12px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 30px}
+.grad{background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 9s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 0}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--a1);color:var(--on);padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+
+/* ambient background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:radial-gradient(circle,var(--glow),transparent 65%)}
+.bg i:nth-child(2){width:40vmax;height:40vmax;right:-14vmax;top:30vh;background:radial-gradient(circle,rgba(77,182,172,.22),transparent 65%);animation-duration:28s}
+.bg i:nth-child(3){width:34vmax;height:34vmax;left:20vw;bottom:-18vmax;background:radial-gradient(circle,rgba(232,116,59,.2),transparent 65%);animation-duration:34s}
+[data-theme=light] .bg i{opacity:.7}
+@keyframes drift{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 70%);opacity:.5}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--a1),var(--a2),var(--teal))}
+.bar{display:flex;align-items:center;gap:14px;height:62px}
+.brand{font:700 1.05rem var(--mono);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.92rem;white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover,nav a[aria-current=true]{color:var(--text);background:var(--panel)}
+nav a[aria-current=true]{box-shadow:inset 0 0 0 1px var(--line)}
+#theme{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:transform .3s,box-shadow .3s}
+#theme:hover{transform:rotate(25deg);box-shadow:0 0 18px var(--glow)}
+#theme svg{width:20px;height:20px}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+
+/* hero */
+.hero{padding:clamp(56px,11vh,120px) 0 30px;position:relative}
+#scope{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.hello{font:500 1rem var(--mono);color:var(--teal);margin:0 0 14px}
+.hello b{color:var(--a1)}
+h1{font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:-.04em;font-weight:800}
+.role{font-size:clamp(1.05rem,2.6vw,1.4rem);color:var(--muted);margin:16px 0 8px}
+.type{font:500 1rem var(--mono);min-height:1.7em;color:var(--text)}
+.type::after{content:"";display:inline-block;width:.55em;height:1.05em;background:var(--a1);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-size:.97rem;font-family:inherit;transition:transform .2s,box-shadow .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a1);box-shadow:0 8px 28px -8px var(--glow)}
+.btn.pri{background:linear-gradient(110deg,var(--a1),var(--a2));color:var(--on);border-color:transparent;box-shadow:0 8px 30px -10px var(--a2)}
+.btn.pri:hover{box-shadow:0 12px 38px -8px var(--a2)}
+.btn.sm{padding:8px 16px;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;position:relative;z-index:1}
+.stat{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);backdrop-filter:blur(8px)}
+.stat b{display:block;font:800 clamp(1.6rem,4vw,2.1rem)/1.1 var(--font);letter-spacing:-.03em}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* reveal + cards */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:24px;backdrop-filter:blur(8px);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a1) 55%,var(--line));box-shadow:0 18px 50px -24px var(--glow)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(10,1fr);gap:6px 0;margin:0 0 34px;font-size:.78rem;padding:18px 18px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.tl .m{color:var(--muted);font:500 .7rem var(--mono);text-align:center;border-left:1px dashed var(--line)}
+.tl .m:first-child{border-left:0}
+.tl .b{height:14px;border-radius:99px;position:relative;margin:6px 0;transform-origin:0 50%;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.tl.in .b{transform:scaleX(1)}
+.tl .b span{position:absolute;top:50%;translate:0 -50%;white-space:nowrap;font:500 .75rem var(--font);color:var(--muted);left:calc(100% + 8px)}
+.tl .b.l span{left:auto;right:calc(100% + 8px)}
+.tl .b.i span{left:12px;color:var(--on);font-weight:700}
+.b1{background:linear-gradient(90deg,var(--teal),#2f8f86)}
+.b2{background:linear-gradient(90deg,#c58a2b,var(--a1))}
+.b3{background:linear-gradient(90deg,var(--a1),var(--a2))}
+.b4{background:linear-gradient(90deg,var(--a2),#d4553a)}
+
+/* projects */
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.card h3{font-size:1.3rem;letter-spacing:-.01em}
+.date{font:500 .8rem var(--mono);color:var(--a1);white-space:nowrap}
+.card p{color:var(--muted);margin:0 0 16px}
+.chips,.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{font:600 .8rem var(--mono);padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--a1) 13%,transparent);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);color:var(--text)}
+.chips li b{color:var(--a1)}
+.tags li{font-size:.82rem;padding:4px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:transparent;transition:color .2s,border-color .2s,transform .2s}
+.tags li:hover{color:var(--text);border-color:var(--teal);transform:translateY(-1px)}
+.bugs{display:flex;gap:6px;align-items:center;margin:0 0 16px;flex-wrap:wrap}
+.bugs i{width:16px;height:16px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--glow);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.bugs i.o{background:var(--teal)}
+.in .bugs i,.bugs.in i{transform:scale(1)}
+.bugs small{color:var(--muted);font-size:.78rem;margin-left:6px}
+
+/* lab */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:600 .9rem var(--font);padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;transition:all .2s}
+.tabs button[aria-selected=true]{background:linear-gradient(110deg,var(--a1),var(--a2));color:var(--on);border-color:transparent}
+.tabs button:hover:not([aria-selected=true]){color:var(--text);border-color:var(--a1)}
+.lab{border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);padding:22px;backdrop-filter:blur(8px);box-shadow:0 24px 60px -34px var(--glow)}
+.lab[hidden]{display:none}
+.lab h3{font-size:1.15rem;margin-bottom:6px}
+.note{font-size:.82rem;color:var(--muted);margin:0 0 16px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:18px}
+.ctl label{display:flex;flex-direction:column;font-size:.82rem;color:var(--muted);gap:4px;min-width:150px}
+.ctl output{font:600 .85rem var(--mono);color:var(--text)}
+input[type=range]{accent-color:var(--a1);width:100%}
+input[type=text]{font:600 1.2rem var(--mono);width:4.5em;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);text-align:center}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:6px}
+.cell{aspect-ratio:1/1.1;max-height:76px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font:700 1rem var(--mono);color:transparent;background:var(--bg2);position:relative;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+.cell.on{background:linear-gradient(160deg,var(--a1),var(--a2));color:var(--on);box-shadow:0 0 18px var(--glow);transform:translateY(-2px)}
+.cell em{position:absolute;font:600 .62rem var(--mono);font-style:normal;bottom:-17px;color:var(--teal)}
+.cell.w em{color:var(--a1)}
+.cells+.ptrs{margin-top:20px}
+.ptrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.reg{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg2);font-size:.8rem;color:var(--muted)}
+.reg b{display:block;font:600 .95rem var(--mono);color:var(--text);margin-top:2px;letter-spacing:.06em}
+.reg .t{color:var(--teal)}.reg .h{color:var(--a1)}
+.flag{display:inline-block;padding:2px 10px;border-radius:99px;font:700 .75rem var(--mono);border:1px solid var(--line);margin-right:8px;transition:all .2s}
+.flag.y{background:var(--a2);color:var(--on);border-color:transparent}
+.pipe{overflow-x:auto;margin-bottom:12px}
+.pipe table{border-collapse:separate;border-spacing:4px;font:600 .78rem var(--mono);min-width:100%}
+.pipe th{color:var(--muted);text-align:left;padding-right:10px;position:sticky;left:0;background:var(--panel2)}
+.pipe td{min-width:52px;text-align:center;padding:8px 4px;border-radius:8px;background:var(--bg2);color:var(--muted)}
+.pipe td.f{background:linear-gradient(160deg,var(--a1),var(--a2));color:var(--on);animation:pop .35s}
+.pipe td.h{background:color-mix(in srgb,var(--a1) 30%,var(--bg2));color:var(--text)}
+.pipe td.s{background:transparent;border:1px dashed var(--teal);color:var(--teal)}
+.pipe td.x{background:transparent;border:1px dashed #e0523a;color:#e8745e;text-decoration:line-through}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.sum{font:500 .85rem var(--mono);color:var(--muted)}
+.sum b{color:var(--a1)}
+.uart svg{width:100%;height:auto;display:block;margin:6px 0 10px}
+.uart .l{font:500 9px var(--mono);fill:var(--muted);text-anchor:middle}
+.uart .wf{fill:none;stroke:url(#ug);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease forwards;filter:drop-shadow(0 0 5px var(--glow))}
+@keyframes draw{to{stroke-dashoffset:0}}
+.uart .sp{fill:var(--teal);opacity:0;animation:fade .3s forwards}
+@keyframes fade{to{opacity:1}}
+.uart .gr{stroke:var(--line);stroke-width:1}
+
+/* skills / edu / contact */
+.sk{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.sk h3{font-size:.8rem;font:600 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a1);margin-bottom:14px}
+.sk .tags{margin:0}
+.edu{display:grid;gap:20px}
+@media(min-width:860px){.edu{grid-template-columns:1fr 1.2fr}}
+.step{border-left:2px solid var(--line);padding:0 0 0 22px;position:relative}
+.step::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 4px var(--glow)}
+.step small{font:500 .8rem var(--mono);color:var(--a1)}
+.step h3{font-size:1.15rem;margin:4px 0 6px}
+.step p{margin:0 0 6px}
+.cr{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.cr li{padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:.88rem}
+.cr li.lab-c{border-color:color-mix(in srgb,var(--teal) 60%,var(--line))}
+.cr li.lab-c::after{content:"LAB";font:700 .62rem var(--mono);margin-left:8px;padding:2px 6px;border-radius:5px;background:var(--teal);color:var(--on);vertical-align:1px}
+.cl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cl a,.cl div,.cl button{display:flex;flex-direction:column;gap:2px;text-align:left;text-decoration:none;font:inherit;color:var(--text);cursor:pointer}
+.cl .card{padding:20px}
+.cl small{font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--a1)}
+.cl span{overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 30px;opacity:0;background:var(--panel2);border:1px solid var(--a1);padding:10px 18px;border-radius:99px;transition:all .3s;z-index:90;pointer-events:none;font-size:.9rem}
+#toast.show{opacity:1;translate:-50% 0}
+footer{margin-top:70px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+@media(max-width:560px){.card{padding:20px}.cells{gap:5px}.cell{font-size:.8rem}.lab{padding:16px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}.tl .b{transform:none}.bugs i{transform:scale(1)}.uart .wf{stroke-dashoffset:0}.uart .sp{opacity:1}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <div class="wrap">
-    <a class="name" href="#top">Dega Soneesh</a>
-    <button id="theme" type="button">Light mode</button>
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Dega Soneesh, back to top">DS<span class="grad">_</span></a>
+  <nav aria-label="Primary">
+   <a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch to light mode" aria-pressed="false">
+   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+ </div>
+ <div id="prog" aria-hidden="true"></div>
 </header>
 
 <main id="main">
-<div class="wrap hero" id="top">
-  <div class="intro">
-    <p class="hi">Hi, I’m</p>
-    <h1>Dega Soneesh</h1>
-    <p class="role">Electrical Engineering student | RTL Design &amp; Verification</p>
-    <p class="lead">I design digital hardware and verify that it works.</p>
-    <p class="actions"><a class="btn solid" href="#projects">View projects</a><a class="btn" href="Dega_Soneesh_CV.pdf" download>Download CV</a></p>
+<div class="hero" id="top">
+ <canvas id="scope" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <p class="hello rv">// hello, world. I'm</p>
+  <h1 class="rv" style="--d:.08s"><span class="grad">Dega Soneesh</span></h1>
+  <p class="role rv" style="--d:.16s">Electrical Engineering student | RTL Design &amp; Verification</p>
+  <p class="type rv" style="--d:.24s" aria-live="off"><span id="typed">RTL design</span></p>
+  <div class="cta rv" style="--d:.32s">
+   <a class="btn pri" href="#projects">View projects</a>
+   <a class="btn" href="Dega_Soneesh_CV.pdf" download>Download CV</a>
   </div>
-  <div class="avatar"><span aria-hidden="true">DS</span><img src="photo.jpg" alt="Portrait of Dega Soneesh" onerror="this.remove()"></div>
+  <div class="stats" role="list" aria-label="Highlights from my projects">
+   <div class="stat rv" role="listitem" style="--d:.1s"><b data-n="64487">64,487</b><span>checked transfers, 0 mismatches</span></div>
+   <div class="stat rv" role="listitem" style="--d:.18s"><b data-n="14" data-suf="/14">14/14</b><span>injected bugs caught</span></div>
+   <div class="stat rv" role="listitem" style="--d:.26s"><b data-n="17">17</b><span>SVA properties</span></div>
+   <div class="stat rv" role="listitem" style="--d:.34s"><b data-n="54">54</b><span>RTL modules, NAND to RV32I</span></div>
+   <div class="stat rv" role="listitem" style="--d:.42s"><b data-n="60">60</b><span>self-checking testbenches</span></div>
+  </div>
+ </div>
 </div>
 
-<section id="about" aria-labelledby="h-about"><div class="wrap about">
-  <h2 id="h-about">About me</h2>
-  <p>I’m a B.Tech (Hons.) Electrical Engineering student at IIT Kharagpur (2024–2028), from Sullurpeta, Andhra Pradesh. I’m looking for RTL design and design verification roles, and I’m also interested in embedded systems and machine learning.</p>
-</div></section>
+<section id="projects" aria-labelledby="h-proj">
+ <div class="wrap">
+  <p class="eyebrow rv">01 / Projects</p>
+  <h2 id="h-proj" class="rv">Things I built and verified</h2>
+  <p class="lead rv">RTL written, simulated, checked and (where noted) synthesized. Each card links to the repo.</p>
 
-<section id="projects" aria-labelledby="h-projects">
-<div class="wrap">
-<h2 id="h-projects">Projects</h2><div class="grid">
-<article><div class="cover" aria-hidden="true">AXI4-Lite</div><div class="body">
-<div><h3>AXI4-Lite Slave with Async-FIFO CDC Bridge</h3><p class="date">Nov–Dec 2026</p></div><p>An async-FIFO clock-domain-crossing bridge (Gray-coded pointers, 2-flop synchronizers) carrying AXI4-Lite between asynchronous clocks to a 16-register slave. Verified with a UVM 1.2 testbench on Questa: scoreboard, 17 SVA properties and functional coverage.</p><ul class="points"><li>64,487 checked transfers, 0 mismatches</li><li>14/14 injected bugs caught, 13 by UVM</li><li>8 clock ratios, incl. 100:101 drift, over 31 runs</li><li>4,309 cells in Yosys, 0 latches</li></ul><ul class="chips"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Yosys</li><li>Verilator</li></ul><a href="https://github.com/soneesh07/axi4lite-cdc-bridge" aria-label="GitHub: AXI4-Lite Slave with Async-FIFO CDC Bridge">View on GitHub</a></div></article>
-<article><div class="cover" aria-hidden="true">RV32I</div><div class="body">
-<div><h3>5-Stage Pipelined RV32I Processor</h3><p class="date">Aug–Dec 2026</p></div><p>Built in Verilog from a NAND gate up, into a memory-mapped I/O computer. The pipeline has forwarding, load-use stalls and branch flushing.</p><ul class="points"><li>1.43 CPI, against 1.00 single-cycle; matches single-cycle on 6 programs</li><li>54 RTL modules</li><li>37 base instructions</li><li>60 self-checking testbenches</li></ul><ul class="chips"><li>Verilog</li><li>Icarus Verilog</li><li>GTKWave</li><li>GitHub Actions CI</li></ul><a href="https://github.com/soneesh07/RISC-V-CPU" aria-label="GitHub: 5-Stage Pipelined RV32I Processor">View on GitHub</a></div></article>
-<article><div class="cover" aria-hidden="true">UART</div><div class="body">
-<div><h3>FSM-Based 8-bit UART</h3><p class="date">Mar–Apr 2026</p></div><p>An 8-N-1 UART with separate TX and RX state machines. Fixed a receiver sampling race with a half-bit start delay. Self-checking TX→RX loopback: 8 bytes, 0 errors.</p><ul class="chips"><li>Verilog</li></ul><a href="https://github.com/soneesh07/UART-Verilog" aria-label="GitHub: FSM-Based 8-bit UART">View on GitHub</a></div></article>
-<article><div class="cover" aria-hidden="true">FIFO</div><div class="body">
-<div><h3>Parameterized Synchronous FIFO 16x8</h3><p class="date">May–Jun 2026</p></div><p>A circular buffer with an occupancy counter and full/empty flags. Overflow and underflow protection verified in GTKWave.</p><ul class="chips"><li>Verilog</li><li>GTKWave</li></ul><a href="https://github.com/soneesh07/Synchronous-fifo-verilog" aria-label="GitHub: Parameterized Synchronous FIFO 16x8">View on GitHub</a></div></article></div>
-</div>
+  <div class="tl rv" role="img" aria-label="2026 project timeline: UART March to April, FIFO May to June, RV32I processor August to December, AXI4-Lite CDC bridge November to December">
+   <div class="m">Mar</div><div class="m">Apr</div><div class="m">May</div><div class="m">Jun</div><div class="m">Jul</div><div class="m">Aug</div><div class="m">Sep</div><div class="m">Oct</div><div class="m">Nov</div><div class="m">Dec</div>
+   <div class="b b1" style="grid-column:1/3;grid-row:2;--d:.1s"><span>UART</span></div>
+   <div class="b b2" style="grid-column:3/5;grid-row:3;--d:.25s"><span>FIFO 16x8</span></div>
+   <div class="b b3 i" style="grid-column:6/11;grid-row:4;--d:.4s"><span>RV32I processor</span></div>
+   <div class="b b4 l" style="grid-column:9/11;grid-row:5;--d:.55s"><span>AXI4-Lite CDC bridge</span></div>
+  </div>
+
+  <div class="grid">
+   <article class="card wide rv">
+    <div class="ph"><h3>AXI4-Lite Slave with Async-FIFO CDC Bridge</h3><span class="date">Nov – Dec 2026</span></div>
+    <p>An async-FIFO clock-domain-crossing bridge (Gray-coded pointers, 2-flop synchronizers) carrying AXI4-Lite between asynchronous clocks, with a 16-register slave. Verified with a UVM 1.2 testbench on Questa: scoreboard, 17 SVA properties and functional coverage.</p>
+    <div class="bugs" role="img" aria-label="14 of 14 injected bugs caught, 13 by UVM">
+     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i>
+     <small>14/14 injected bugs caught: 13 by UVM, 1 by other checks</small>
+    </div>
+    <ul class="chips">
+     <li><b>8</b> clock ratios incl. 100:101 drift</li><li><b>31</b> runs</li><li><b>64,487</b> checked transfers</li><li><b>0</b> mismatches</li><li><b>17</b> SVA properties</li><li>Yosys <b>4,309</b> cells, <b>0</b> latches</li>
+    </ul>
+    <ul class="tags"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Yosys</li><li>Verilator</li></ul>
+    <a class="btn sm" href="https://github.com/soneesh07/axi4lite-cdc-bridge" target="_blank" rel="noopener">GitHub repo &#8599;</a>
+   </article>
+
+   <article class="card wide rv">
+    <div class="ph"><h3>5-Stage Pipelined RV32I Processor</h3><span class="date">Aug – Dec 2026</span></div>
+    <p>Built in Verilog from a NAND gate up: 54 RTL modules and a memory-mapped I/O computer running the 37 base instructions. The 5-stage pipeline has forwarding, load-use stalls and branch flushing.</p>
+    <ul class="chips">
+     <li>CPI <b>1.43</b> vs 1.00 single-cycle</li><li>matches single-cycle on <b>6</b> programs</li><li><b>54</b> RTL modules</li><li><b>37</b> base instructions</li><li><b>60</b> self-checking testbenches</li><li>GitHub Actions CI</li>
+    </ul>
+    <ul class="tags"><li>Verilog</li><li>Icarus Verilog</li><li>GTKWave</li><li>GitHub Actions</li></ul>
+    <a class="btn sm" href="https://github.com/soneesh07/RISC-V-CPU" target="_blank" rel="noopener">GitHub repo &#8599;</a>
+   </article>
+
+   <article class="card rv">
+    <div class="ph"><h3>FSM-Based 8-bit UART</h3><span class="date">Mar – Apr 2026</span></div>
+    <p>An 8-N-1 UART with separate TX and RX FSMs. Fixed a receiver sampling race with a half-bit start delay. Self-checking TX to RX loopback.</p>
+    <ul class="chips"><li><b>8</b> bytes looped back</li><li><b>0</b> errors</li><li>8-N-1</li></ul>
+    <ul class="tags"><li>Verilog</li></ul>
+    <a class="btn sm" href="https://github.com/soneesh07/UART-Verilog" target="_blank" rel="noopener">GitHub repo &#8599;</a>
+   </article>
+
+   <article class="card rv" style="--d:.1s">
+    <div class="ph"><h3>Parameterized Synchronous FIFO 16x8</h3><span class="date">May – Jun 2026</span></div>
+    <p>A circular buffer with an occupancy counter and full/empty flags. Overflow and underflow protection verified in GTKWave.</p>
+    <ul class="chips"><li><b>16x8</b> depth x width</li><li>overflow / underflow protected</li></ul>
+    <ul class="tags"><li>Verilog</li><li>GTKWave</li></ul>
+    <a class="btn sm" href="https://github.com/soneesh07/Synchronous-fifo-verilog" target="_blank" rel="noopener">GitHub repo &#8599;</a>
+   </article>
+  </div>
+ </div>
 </section>
 
-<section id="skills" aria-labelledby="h-skills">
-<div class="wrap">
-  <h2 id="h-skills">Skills</h2>
-  <dl class="skills">
-    <div><dt>Digital design</dt><dd><ul class="chips"><li>RTL design</li><li>FSMs</li><li>FIFOs</li><li>Pipelining</li><li>Clock-domain crossing</li><li>AXI4-Lite</li></ul></dd></div>
-    <div><dt>Verification</dt><dd><ul class="chips"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Functional coverage</li><li>Bug injection</li></ul></dd></div>
-    <div><dt>Simulation and synthesis</dt><dd><ul class="chips"><li>Icarus Verilog</li><li>GTKWave</li><li>Verilator</li><li>Yosys</li></ul></dd></div>
-    <div><dt>Embedded</dt><dd><ul class="chips"><li>AVR ATmega32</li><li>ESP32</li><li>Raspberry Pi</li></ul></dd></div>
-    <div><dt>Languages</dt><dd><ul class="chips"><li>C</li><li>Embedded C</li><li>Verilog</li><li>SystemVerilog</li><li>Assembly</li><li>Python</li></ul></dd></div>
-  </dl>
-</div>
+<section id="lab" aria-labelledby="h-lab">
+ <div class="wrap">
+  <p class="eyebrow rv">02 / Interactive lab</p>
+  <h2 id="h-lab" class="rv">Poke the ideas behind the projects</h2>
+  <p class="lead rv">Small models that run in your browser. They illustrate the concepts from my projects; they are not the output of my testbenches.</p>
+
+  <div class="tabs rv" role="tablist" aria-label="Interactive demos">
+   <button role="tab" id="t-fifo" aria-selected="true" aria-controls="p-fifo">Async FIFO / CDC</button>
+   <button role="tab" id="t-pipe" aria-selected="false" aria-controls="p-pipe" tabindex="-1">Pipeline hazards</button>
+   <button role="tab" id="t-uart" aria-selected="false" aria-controls="p-uart" tabindex="-1">UART frame</button>
+  </div>
+
+  <div class="lab rv" id="p-fifo" role="tabpanel" aria-labelledby="t-fifo">
+   <h3>Two clocks, one FIFO</h3>
+   <p class="note">Write and read run on independent clocks. Pointers cross as Gray code through 2-flop synchronizers, so only one bit changes per step. Make the write clock faster to fill it, slower to drain it.</p>
+   <div class="ctl">
+    <label>Write clock <input id="fw" type="range" min="1" max="20" step="0.1" value="10"><output id="fwo"></output></label>
+    <label>Read clock <input id="fr" type="range" min="1" max="20" step="0.1" value="6"><output id="fro"></output></label>
+    <button class="btn sm" id="fpause" type="button">Pause</button>
+    <button class="btn sm" id="fdrift" type="button">Set 100:101</button>
+   </div>
+   <div class="cells" id="cells" aria-hidden="true"></div>
+   <div class="ptrs">
+    <div class="reg">Write pointer (binary / Gray)<b id="wp"></b></div>
+    <div class="reg">Read pointer (binary / Gray)<b id="rp"></b></div>
+    <div class="reg">Read ptr synced into write domain (ff1 &rarr; ff2)<b class="t" id="rs"></b></div>
+    <div class="reg">Write ptr synced into read domain (ff1 &rarr; ff2)<b class="t" id="ws"></b></div>
+   </div>
+   <p class="sum" aria-live="polite"><span class="flag" id="ffull">FULL</span><span class="flag" id="fempty">EMPTY</span> last increment flipped <b id="fb">0</b> bit(s) in binary vs <b id="fg">0</b> in Gray &middot; fill <b id="fl">0</b>/8</p>
+  </div>
+
+  <div class="lab" id="p-pipe" role="tabpanel" aria-labelledby="t-pipe" hidden>
+   <h3>Five stages, three situations</h3>
+   <p class="note">IF, ID, EX, MEM, WB. Pick a short program and step through it. Forwarding hides most dependencies, a load-use needs one stall, and a taken branch flushes the two wrong-path instructions. A toy example, so its cycle counts are not my measured CPI.</p>
+   <div class="ctl">
+    <div class="tabs" id="scs" style="margin:0" role="group" aria-label="Scenario">
+     <button type="button" data-s="fwd" aria-pressed="true" aria-selected="true">Forwarding</button>
+     <button type="button" data-s="lu" aria-selected="false">Load-use stall</button>
+     <button type="button" data-s="br" aria-selected="false">Taken branch</button>
+    </div>
+    <button class="btn sm" id="pplay" type="button">Play</button>
+    <button class="btn sm" id="pstep" type="button">Step</button>
+    <button class="btn sm" id="preset" type="button">Reset</button>
+   </div>
+   <div class="pipe" id="pipe" aria-label="Pipeline diagram"></div>
+   <p class="sum" id="pcode"></p>
+   <p class="sum" aria-live="polite" id="psum"></p>
+  </div>
+
+  <div class="lab uart" id="p-uart" role="tabpanel" aria-labelledby="t-uart" hidden>
+   <h3>An 8-N-1 frame</h3>
+   <p class="note">One start bit, eight data bits sent LSB first, no parity, one stop bit. The receiver detects the falling edge, waits half a bit to land in the middle of the start bit, then samples every full bit time (teal dots).</p>
+   <div class="ctl">
+    <label>Type one character (ASCII)<input id="uc" type="text" maxlength="1" value="A" aria-label="Character to transmit" autocomplete="off"></label>
+   </div>
+   <svg id="usvg" viewBox="0 0 500 130" role="img" aria-label="UART waveform"></svg>
+   <p class="sum" id="usum" aria-live="polite"></p>
+  </div>
+ </div>
 </section>
 
-<section id="education" aria-labelledby="h-edu">
-<div class="wrap">
-  <h2 id="h-edu">Education</h2>
-  <div class="timeline">
-    <p class="date">2024–2028</p>
+<section id="skills" aria-labelledby="h-sk">
+ <div class="wrap">
+  <p class="eyebrow rv">03 / Skills</p>
+  <h2 id="h-sk" class="rv">Toolbox</h2>
+  <p class="lead rv">Also interested in embedded systems and machine learning.</p>
+  <div class="sk">
+   <div class="card rv"><h3>Digital design</h3><ul class="tags"><li>RTL design</li><li>FSMs</li><li>FIFOs</li><li>Pipelining</li><li>Clock-domain crossing</li><li>AXI4-Lite</li></ul></div>
+   <div class="card rv" style="--d:.08s"><h3>Verification</h3><ul class="tags"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Functional coverage</li><li>Bug injection</li></ul></div>
+   <div class="card rv" style="--d:.16s"><h3>Simulation &amp; synthesis</h3><ul class="tags"><li>Icarus Verilog</li><li>GTKWave</li><li>Verilator</li><li>Yosys</li></ul></div>
+   <div class="card rv" style="--d:.24s"><h3>Embedded</h3><ul class="tags"><li>AVR ATmega32</li><li>ESP32</li><li>Raspberry Pi</li></ul></div>
+   <div class="card rv" style="--d:.32s"><h3>Languages</h3><ul class="tags"><li>C</li><li>Embedded C</li><li>Verilog</li><li>SystemVerilog</li><li>Assembly</li><li>Python</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="education" aria-labelledby="h-ed">
+ <div class="wrap">
+  <p class="eyebrow rv">04 / Education</p>
+  <h2 id="h-ed" class="rv">Where I study</h2>
+  <div class="edu">
+   <div class="step rv">
+    <small>2024 – 2028</small>
     <h3>Indian Institute of Technology Kharagpur</h3>
-    <p>B.Tech (Hons.) in Electrical Engineering, CGPA 8.48/10</p>
-    <p class="muted">Also interested in embedded systems and machine learning.</p>
+    <p>B.Tech (Hons.) in Electrical Engineering</p>
+    <p>CGPA <strong class="grad">8.48 / 10</strong></p>
+   </div>
+   <div class="card rv">
+    <h3 style="margin-bottom:14px;font-size:1rem">Coursework</h3>
+    <!-- EDIT: change, add or remove courses here. Add class="lab-c" to mark a lab course. -->
+    <ul class="cr">
+     <li>Digital Signal Processing (EE40013)</li>
+     <li>Embedded Systems</li>
+     <li class="lab-c">Embedded Systems Lab (EE39205)</li>
+     <li>Power Electronics</li>
+     <li class="lab-c">Power Electronics simulation lab (Plecs)</li>
+     <li>Power Systems</li>
+    </ul>
+   </div>
   </div>
-  <!-- COURSEWORK: add your courses, then remove these comment markers. Mark lab courses with "(Lab)".
-  <h3 style="margin:1.5rem 0 .75rem">Coursework</h3>
-  <ul class="chips">
-    <li>Course name</li>
-    <li>Course name (Lab)</li>
-  </ul>
-  -->
-</div>
+ </div>
 </section>
 
-<section id="contact" aria-labelledby="h-contact">
-<div class="wrap">
-  <h2 id="h-contact">Contact</h2>
-  <p style="margin-bottom:1rem">I'm looking for RTL design and design verification roles.</p>
-  <address>
-    <p>Email: <a href="mailto:soneeshd314@gmail.com">soneeshd314@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/soneesh07">github.com/soneesh07</a></p>
-    <!-- <p>LinkedIn: <a href="YOUR_LINKEDIN_URL">LinkedIn profile</a></p> -->
-    <p>Location: Sullurpeta, Andhra Pradesh, India</p>
-  </address>
-</div>
+<section id="contact" aria-labelledby="h-ct">
+ <div class="wrap">
+  <p class="eyebrow rv">05 / Contact</p>
+  <h2 id="h-ct" class="rv">Let's talk</h2>
+  <p class="lead rv">I'm looking for RTL design and design verification roles.</p>
+  <div class="cl">
+   <a class="card rv" href="mailto:soneeshd314@gmail.com"><small>Email</small><span>soneeshd314@gmail.com</span></a>
+   <a class="card rv" style="--d:.08s" href="https://github.com/soneesh07" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/soneesh07</span></a>
+   <!-- LinkedIn: uncomment and add your URL
+   <a class="card rv" href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener"><small>LinkedIn</small><span>Your name</span></a> -->
+   <div class="card rv" style="--d:.16s"><small>Location</small><span>Sullurpeta, Andhra Pradesh, India</span></div>
+  </div>
+  <p class="rv" style="margin-top:22px"><button class="btn sm" id="copy" type="button">Copy email address</button></p>
+ </div>
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 Dega Soneesh</div></footer>
+<footer><div class="wrap">&copy; 2026 Dega Soneesh</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function () {
-  var root = document.documentElement, btn = document.getElementById('theme');
-  function label() { btn.textContent = root.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; }
-  btn.addEventListener('click', function () {
-    var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
-  });
-  label();
+(function(){
+'use strict';
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* theme */
+var root=document.documentElement,tb=$('#theme');
+function setT(t,save){root.setAttribute('data-theme',t);tb.setAttribute('aria-pressed',t==='light');tb.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode');
+ var m=$('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#f2ede3':'#0a1a2a');
+ if(save){try{localStorage.setItem('theme',t)}catch(e){}}}
+setT(root.getAttribute('data-theme'),false);
+tb.addEventListener('click',function(){setT(root.getAttribute('data-theme')==='dark'?'light':'dark',true)});
+
+/* toast */
+var tt,toast=$('#toast');function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2000)}
+$('#copy').addEventListener('click',function(){var e='soneeshd314@gmail.com';
+ try{navigator.clipboard.writeText(e).then(function(){say('Email copied')},function(){say(e)})}catch(x){say(e)}});
+
+/* scroll progress */
+var prog=$('#prog');function sp(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',sp,{passive:true});sp();
+
+/* reveal, timeline, bugs, count-up */
+function count(el){var n=+el.dataset.n,suf=el.dataset.suf||'';if(RM){el.textContent=n.toLocaleString('en-US')+suf;return}
+ var t0=performance.now(),d=1300;(function f(t){var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');
+ $$('.bugs i',t).forEach(function(b,i){b.style.transitionDelay=(i*55)+'ms'});$$('b[data-n]',t).forEach(count);io.unobserve(t)})},{threshold:.15}):null;
+$$('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
+$$('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+/* active nav */
+if(io){var links=$$('nav a'),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+ $$('main section').forEach(function(s){so.observe(s)})}
+
+/* typed line */
+(function(){var w=['RTL design','design verification','embedded systems','machine learning'],el=$('#typed'),i=0,j=0,del=false;
+ if(RM){el.textContent='RTL design  ·  design verification  ·  embedded systems  ·  machine learning';return}
+ var pre='interested in: ';el.textContent=pre;
+ function tick(){var s=w[i];j+=del?-1:1;el.textContent=pre+s.slice(0,j);var d=del?35:75;
+  if(!del&&j===s.length){del=true;d=1500}else if(del&&j===0){del=false;i=(i+1)%w.length;d=300}setTimeout(tick,d)}tick()})();
+
+/* hero scope: two drifting clocks */
+(function(){var c=$('#scope'),x=c.getContext('2d'),W,H,on=true,t=0,dpr=Math.min(2,devicePixelRatio||1);
+ function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+ function tr(off,per,y,amp,col){x.beginPath();for(var px=0;px<=W;px+=2){var ph=((px+off)/per)%1,v=ph<.5?0:1,yy=y-v*amp;if(px===0)x.moveTo(px,yy);else{var pp=((px-2+off)/per)%1,pv=pp<.5?0:1;if(pv!==v)x.lineTo(px,y-pv*amp);x.lineTo(px,yy)}}
+  x.strokeStyle=col;x.lineWidth=2;x.shadowColor=col;x.shadowBlur=12;x.stroke()}
+ function draw(){x.clearRect(0,0,W,H);var cs=getComputedStyle(root),a=cs.getPropertyValue('--a1').trim(),b=cs.getPropertyValue('--teal').trim();
+  tr(t,90,60,26,a);tr(t*1.01+30,91,118,26,b);}
+ function loop(){if(on){t+=.7;draw()}requestAnimationFrame(loop)}
+ if(RM){draw()}else{loop();if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c)}})();
+
+/* tabs */
+var tabs=$$('[role=tab]'),panels=['p-fifo','p-pipe','p-uart'];
+function pick(t){tabs.forEach(function(b){var s=b===t;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!s});if(t.id==='t-uart')uart()}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();pick(n)}})});
+
+/* async FIFO */
+(function(){var D=8,mem=[],wb=0,rb=0,rg1=0,rg2=0,wg1=0,wg2=0,cnt=0,paused=RM,tw=0,tr=0,fb=0,fg=0,last=0;
+ var g=function(b){return b^(b>>1)},pc=function(v){var n=0;while(v){n+=v&1;v>>=1}return n},bin=function(v){return('0000'+v.toString(2)).slice(-4)};
+ var cells=$('#cells'),fw=$('#fw'),fr=$('#fr');
+ for(var i=0;i<D;i++){var d=document.createElement('div');d.className='cell';cells.appendChild(d)}
+ var full=function(){return g(wb)===(rg2^12)},empty=function(){return g(rb)===wg2};
+ function wt(){rg1=g(rb);rg2=rg1;/* placeholder replaced below */}
+ function wtick(){var f=full();rg2=rg1;rg1=g(rb);if(!f){var o=wb;mem[wb&7]=cnt=(cnt+1)%100;wb=(wb+1)&15;fb=pc(o^wb);fg=pc(g(o)^g(wb))}}
+ function rtick(){var e=empty();wg2=wg1;wg1=g(wb);if(!e){rb=(rb+1)&15}}
+ function fixr(){/* keep write-domain sync regs ordered correctly */}
+ function show(){var n=(wb-rb)&15;for(var i=0;i<D;i++){var c=cells.children[i],occ=((i-(rb&7))&7)<n||(n===8);c.className='cell'+(occ?' on':'')+((wb&7)===i?' w':'');c.innerHTML=(occ?(mem[i]!=null?mem[i]:''):'')+((wb&7)===i?'<em>W</em>':((rb&7)===i?'<em>R</em>':''))}
+  $('#wp').innerHTML=bin(wb)+' / <span class="h">'+bin(g(wb))+'</span>';$('#rp').innerHTML=bin(rb)+' / <span class="h">'+bin(g(rb))+'</span>';
+  $('#rs').textContent=bin(rg1)+' → '+bin(rg2);$('#ws').textContent=bin(wg1)+' → '+bin(wg2);
+  $('#ffull').classList.toggle('y',full());$('#fempty').classList.toggle('y',empty());$('#fb').textContent=fb;$('#fg').textContent=fg;$('#fl').textContent=n}
+ function lab(){$('#fwo').textContent=(+fw.value).toFixed(1)+' Hz (illustrative)';$('#fro').textContent=(+fr.value).toFixed(1)+' Hz (illustrative)'}
+ fw.addEventListener('input',lab);fr.addEventListener('input',lab);lab();
+ $('#fpause').addEventListener('click',function(){paused=!paused;this.textContent=paused?'Play':'Pause'});
+ $('#fdrift').addEventListener('click',function(){fw.value=10;fr.value=10.1;lab()});
+ $('#fpause').textContent=paused?'Play':'Pause';
+ var prev=0;function loop(t){var dt=Math.min(.1,(t-prev)/1000);prev=t;
+  if(!paused&&!$('#p-fifo').hidden){tw+=dt;tr+=dt;var pw=1/fw.value,pr=1/fr.value;
+   while(tw>=pw){tw-=pw;wtick()}while(tr>=pr){tr-=pr;rtick()}show()}
+  requestAnimationFrame(loop)}
+ show();requestAnimationFrame(loop);
+ $('#pstep'); window.__fifoStep=function(){wtick();rtick();show()};
+ if(RM){$('#fpause').addEventListener('click',function(){})}
+})();
+
+/* pipeline */
+(function(){var S={
+ fwd:[{m:'add',s:'add x1,x2,x3',k:'a',rd:1,rs:[2,3]},{m:'sub',s:'sub x4,x1,x5',k:'a',rd:4,rs:[1,5]},{m:'and',s:'and x6,x4,x1',k:'a',rd:6,rs:[4,1]},{m:'or',s:'or x7,x6,x4',k:'a',rd:7,rs:[6,4]}],
+ lu:[{m:'lw',s:'lw x1,0(x2)',k:'l',rd:1,rs:[2]},{m:'add',s:'add x3,x1,x4',k:'a',rd:3,rs:[1,4]},{m:'sub',s:'sub x5,x3,x6',k:'a',rd:5,rs:[3,6]},{m:'or',s:'or x7,x5,x1',k:'a',rd:7,rs:[5,1]}],
+ br:[{m:'addi',s:'addi x1,x0,1',k:'a',rd:1,rs:[0]},{m:'beq',s:'beq x1,x1,L',k:'b',rd:0,rs:[1,1],to:4},{m:'addi',s:'addi x2,x0,2  (wrong path)',k:'a',rd:2,rs:[0]},{m:'addi',s:'addi x3,x0,3  (wrong path)',k:'a',rd:3,rs:[0]},{m:'add',s:'L: add x4,x1,x1',k:'a',rd:4,rs:[1,1]}]};
+ var N=['IF','ID','EX','MEM','WB'],cur='fwd',cols=[],shown=1,timer=null,stalls=0,fl=0;
+ function cl(x){return x&&{i:x.i,b:x.b}}
+ function sim(p){var pc=0,st=[null,null,null,null,null],out=[];stalls=0;fl=0;
+  function fetch(){return pc<p.length?{i:pc++}:null}
+  st[0]=fetch();
+  for(var c=0;c<40;c++){if(!st.some(Boolean))break;out.push(st.map(function(x){return x&&{i:x.i,b:x.b,h:x.h}}));
+   var F=st[0],Dd=st[1],E=st[2],M=st[3],ok=function(x){return x&&x.i!=null&&!x.b};
+   var stall=ok(Dd)&&ok(E)&&p[E.i].k==='l'&&p[Dd.i].rs.indexOf(p[E.i].rd)>-1&&p[E.i].rd!==0;
+   var flush=ok(E)&&p[E.i].k==='b';
+   if(stall){stalls++;st=[F&&{i:F.i,h:1},{i:Dd.i,h:1},{b:'bubble'},cl(E),cl(M)]}
+   else if(flush){fl+=2;pc=p[E.i].to;st=[fetch(),{b:'flush',i:F&&F.i},{b:'flush',i:Dd&&Dd.i},cl(E),cl(M)]}
+   else{var nf=fetch();st=[nf,cl(F),cl(Dd),cl(E),cl(M)]}}
+  return out}
+ function cell(p,x){if(!x)return['',''];if(x.b==='bubble')return['bubble','s'];if(x.b==='flush')return['✕ '+(x.i!=null?p[x.i].m:''),'x'];return[p[x.i].m,x.h?'h':'f']}
+ function render(){var p=S[cur],h='<table><tbody>';
+  for(var r=0;r<5;r++){h+='<tr><th scope="row">'+N[r]+'</th>';for(var c=0;c<cols.length;c++){var v=c<shown?cell(p,cols[c][r]):['',''];h+='<td class="'+v[1]+'">'+v[0]+'</td>'}h+='</tr>'}
+  $('#pipe').innerHTML=h+'</tbody></table>';
+  $('#pcode').textContent=p.map(function(q,i){return(i+1)+': '+q.s}).join('   |   ');
+  $('#psum').innerHTML='cycle <b>'+shown+'</b>/'+cols.length+' &middot; load-use stalls <b>'+stalls+'</b> &middot; flushed wrong-path instructions <b>'+fl+'</b>'}
+ function load(s){cur=s;stop();cols=sim(S[cur]);shown=1;$$('#scs button').forEach(function(b){var on=b.dataset.s===s;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});render()}
+ function stop(){clearInterval(timer);timer=null;$('#pplay').textContent='Play'}
+ function step(){if(shown<cols.length){shown++;render()}else stop()}
+ $$('#scs button').forEach(function(b){b.addEventListener('click',function(){load(b.dataset.s)})});
+ $('#pstep').addEventListener('click',function(){stop();step()});
+ $('#preset').addEventListener('click',function(){load(cur)});
+ $('#pplay').addEventListener('click',function(){if(timer){stop();return}if(shown>=cols.length)shown=1;this.textContent='Pause';timer=setInterval(function(){step();if(shown>=cols.length)stop()},650)});
+ load('fwd')})();
+
+/* UART */
+function uart(){var inp=$('#uc'),ch=inp.value||'A',code=ch.charCodeAt(0)&255,bits=[];for(var i=0;i<8;i++)bits.push((code>>i)&1);
+ var seq=[1,0].concat(bits,[1,1]),lab=['IDLE','START'].concat(bits.map(function(_,i){return'D'+i}),['STOP','IDLE']),sw=500/12,hi=28,lo=88,d='M0 '+hi,cur=1,s='';
+ for(var i=0;i<seq.length;i++){var x0=i*sw,x1=(i+1)*sw,y=seq[i]?hi:lo;if(i===0)d='M0 '+y;else if(seq[i]!==seq[i-1])d+=' L'+x0+' '+y;d+=' L'+x1+' '+y}
+ s+='<defs><linearGradient id="ug" x1="0" x2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>';
+ for(i=0;i<=12;i++)s+='<line class="gr" x1="'+(i*sw)+'" y1="14" x2="'+(i*sw)+'" y2="104"/>';
+ for(i=0;i<12;i++)s+='<text class="l" x="'+(i*sw+sw/2)+'" y="120">'+lab[i]+'</text>';
+ s+='<path class="wf" pathLength="1" d="'+d+'"/>';
+ s+='<line x1="'+sw+'" y1="8" x2="'+(sw*1.5)+'" y2="8" stroke="var(--teal)" stroke-width="2"/><text class="l" x="'+(sw*1.25)+'" y="6" style="fill:var(--teal)">½ bit</text>';
+ for(i=1;i<=9;i++)s+='<circle class="sp" cx="'+(i*sw+sw/2)+'" cy="'+(seq[i]?hi:lo)+'" r="4.5" style="animation-delay:'+(.9+i*.14)+'s"/>';
+ $('#usvg').innerHTML=s;
+ var b=bits.slice().reverse().join(''),hx=('0'+code.toString(16).toUpperCase()).slice(-2);
+ $('#usum').innerHTML='\''+(code<32||code>126?'?':ch.replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'\' = 0x'+hx+' = <b>'+b+'</b> &rarr; sent LSB first: <b>'+bits.join(' ')+'</b>'}
+$('#uc').addEventListener('input',uart);$('#uc').addEventListener('focus',function(){this.select()});uart();
 })();
 </script>
 </body>
