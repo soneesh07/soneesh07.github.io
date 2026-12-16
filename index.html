@@ -14,53 +14,59 @@
 try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
 </script>
 <style>
-:root{--bg:#101826;--card:#172235;--text:#e8edf5;--muted:#a9b6ca;--line:#2b3a54;--accent:#f4b740;--on:#101826;color-scheme:dark}
-:root[data-theme=light]{--bg:#f7f9fc;--card:#fff;--text:#152033;--muted:#4d5b73;--line:#d5ddea;--accent:#895600;--on:#fff;color-scheme:light}
+:root{--bg:#0f1222;--alt:#14182b;--card:#1a1f36;--text:#eef0f8;--muted:#a8adc6;--line:#2a3050;--accent:#a5a0ff;--on:#12102b;color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--alt:#f5f5fb;--card:#fff;--text:#17182b;--muted:#55586f;--line:#e2e3ef;--accent:#4b41c9;--on:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:7rem}
-body{background:var(--bg);color:var(--text);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
-a{color:var(--accent);text-underline-offset:3px}
+body{background:var(--bg);color:var(--text);font:1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+.wrap{max-width:66rem;margin:auto;padding:0 1.5rem}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;z-index:20;background:var(--bg);padding:.5rem}
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;padding-block:.6rem}
-.name{margin-right:auto;font-weight:700;color:var(--text);text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:0 1.1rem}
-nav a{color:var(--muted);text-decoration:none;padding:.35rem 0;font-size:.95rem}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;padding-block:.8rem}
+.name{margin-right:auto;font-weight:800;color:var(--text);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--accent)}
-#theme{font:inherit;font-size:.9rem;background:none;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.3rem .7rem;cursor:pointer}
-.hero{padding-block:4.5rem 3rem}
-h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.05;letter-spacing:-.03em}
-.role{font-size:1.25rem;color:var(--muted);margin:1rem 0 1.75rem}
+#theme{font:inherit;font-size:.85rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:.2rem .9rem;cursor:pointer}
+.hero{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:2.5rem;padding-block:5.5rem}
+.intro{flex:1 1 22rem}
+.hi{color:var(--accent);font-weight:600;font-size:1.2rem}
+h1{font-size:clamp(2.6rem,8vw,4.5rem);line-height:1.1;letter-spacing:-.035em}
+.role{font-size:1.3rem;margin:.75rem 0}
+.lead{color:var(--muted);max-width:34rem;margin-bottom:2rem}
+.avatar{position:relative;width:clamp(9rem,28vw,17rem);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#6d63e8,#2f2a78);color:#fff;display:grid;place-items:center;font-size:clamp(3rem,9vw,5.5rem);font-weight:800;overflow:hidden;box-shadow:0 0 0 .6rem var(--card),0 1.5rem 3rem #0004}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-block;padding:.65rem 1.15rem;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600;transition:background .15s,color .15s}
-.btn:hover,.btn.solid{background:var(--accent);color:var(--on)}
-.btn.solid:hover{filter:brightness(1.1)}
-.wave{display:block;width:100%;height:auto;margin-top:3rem;fill:none;stroke-width:2}
-.wave text{fill:var(--muted);stroke:none;font:14px ui-monospace,Consolas,monospace}
-section{padding-block:3rem;border-top:1px solid var(--line)}
-h2{font-size:1.75rem;margin-bottom:1.5rem}
-h3{font-size:1.2rem;line-height:1.35}
-.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
-article{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem;transition:border-color .15s}
-article:hover{border-color:var(--accent)}
-article.wide{grid-column:1/-1}
-.date,.muted{color:var(--muted);font-size:.95rem}
-ul.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none}
-.chips li{border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.875rem}
-.chips.stats li{border-color:var(--accent);border-radius:6px;font-weight:600}
-.chips.tags li{color:var(--muted)}
-article .btn{margin-top:auto;font-size:.95rem;padding:.4rem .9rem}
-dl{display:grid;grid-template-columns:14rem 1fr;gap:1.1rem 1.5rem}
-dt{font-weight:600}
-.timeline{border-left:3px solid var(--accent);padding-left:1.25rem}
+.btn{padding:.7rem 1.5rem;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--text);font-weight:600;transition:border-color .2s}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
+section{padding-block:5rem}
+#about,#skills,#contact{background:var(--alt)}
+h2{font-size:2.1rem;letter-spacing:-.02em;margin-bottom:2rem;text-align:center}
+.about{max-width:42rem;text-align:center}
+.grid{display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 .5rem 1.5rem #0002;transition:transform .2s,border-color .2s}
+article:hover{transform:translateY(-4px);border-color:var(--accent)}
+.cover{display:grid;place-items:center;min-height:9rem;background:linear-gradient(135deg,#3b33a0,#6d63e8);color:#fff;font-size:2.4rem;font-weight:800}
+.body{display:flex;flex-direction:column;flex:1;gap:.9rem;padding:1.5rem}
+h3{font-size:1.25rem;line-height:1.35}
+.date,.muted{color:var(--muted);font-size:.9rem}
+ul.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+.chips li{background:var(--alt);border:1px solid var(--line);border-radius:99px;padding:.1rem .8rem;font-size:.85rem}
+.body ul+a{margin-top:auto;font-weight:600}
+.points{padding-left:1.1rem;font-size:.95rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem}
+.skills div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
+.skills dt{font-weight:700;margin-bottom:.75rem}
+.timeline{max-width:42rem;margin:auto;border-left:3px solid var(--accent);padding-left:1.5rem}
+#contact .wrap{text-align:center}
 address{font-style:normal}
-address p{margin-bottom:.4rem}
-footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);font-size:.9rem}
-@media (max-width:38rem){dl{grid-template-columns:1fr;gap:.5rem}dd{margin-bottom:.9rem}.hero{padding-block:2.5rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+footer{padding-block:2rem;text-align:center;color:var(--muted);font-size:.9rem}
+@media (max-width:40rem){.hero{padding-block:3rem;text-align:center}.actions{justify-content:center}.avatar{margin:auto}section{padding-block:3.5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}article{transition:none}article:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -70,6 +76,7 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
     <a class="name" href="#top">Dega Soneesh</a>
     <button id="theme" type="button">Light mode</button>
     <nav aria-label="Sections">
+      <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
@@ -80,69 +87,44 @@ footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted);
 
 <main id="main">
 <div class="wrap hero" id="top">
-  <h1>Dega Soneesh</h1>
-  <p class="role">Electrical Engineering student | RTL Design &amp; Verification</p>
-  <p class="actions">
-    <a class="btn solid" href="#projects">View projects</a>
-    <a class="btn" href="Dega_Soneesh_CV.pdf" download>Download CV</a>
-  </p>
-  <svg class="wave" viewBox="0 0 600 90" role="img" aria-label="Timing diagram of two clocks with different periods">
-    <text x="0" y="28">wclk</text>
-    <path stroke="var(--accent)" d="M50 34h20V10h30v24h30V10h30v24h30V10h30v24h30V10h30v24h30V10h30v24h30V10h30v24h30V10h30v24h30V10h30v24h10"/>
-    <text x="0" y="74">rclk</text>
-    <path stroke="var(--muted)" d="M50 80h35V56h41v24h41V56h41v24h41V56h41v24h41V56h41v24h41V56h41v24h41V56h41v24h41V56h41v24h23"/>
-  </svg>
+  <div class="intro">
+    <p class="hi">Hi, I’m</p>
+    <h1>Dega Soneesh</h1>
+    <p class="role">Electrical Engineering student | RTL Design &amp; Verification</p>
+    <p class="lead">I design digital hardware and verify that it works.</p>
+    <p class="actions"><a class="btn solid" href="#projects">View projects</a><a class="btn" href="Dega_Soneesh_CV.pdf" download>Download CV</a></p>
+  </div>
+  <div class="avatar"><span aria-hidden="true">DS</span><img src="photo.jpg" alt="Portrait of Dega Soneesh" onerror="this.remove()"></div>
 </div>
+
+<section id="about" aria-labelledby="h-about"><div class="wrap about">
+  <h2 id="h-about">About me</h2>
+  <p>I’m a B.Tech (Hons.) Electrical Engineering student at IIT Kharagpur (2024–2028), from Sullurpeta, Andhra Pradesh. I’m looking for RTL design and design verification roles, and I’m also interested in embedded systems and machine learning.</p>
+</div></section>
 
 <section id="projects" aria-labelledby="h-projects">
 <div class="wrap">
-  <h2 id="h-projects">Projects</h2>
-  <div class="grid">
-    <article class="wide">
-      <div><h3>AXI4-Lite Slave with Async-FIFO CDC Bridge</h3><p class="date">Nov–Dec 2026</p></div>
-      <p>An async-FIFO clock-domain-crossing bridge (Gray-coded pointers, 2-flop synchronizers) carrying AXI4-Lite between asynchronous clocks to a 16-register slave. Verified with a UVM 1.2 testbench on Questa: scoreboard, 17 SVA properties and functional coverage.</p>
-      <ul class="chips stats" aria-label="Key numbers">
-        <li>8 clock ratios, incl. 100:101 drift</li><li>31 runs</li><li>64,487 checked transfers</li><li>0 mismatches</li><li>14/14 injected bugs caught (13 by UVM)</li><li>Yosys: 4,309 cells, 0 latches</li>
-      </ul>
-      <ul class="chips tags" aria-label="Technologies"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Yosys</li><li>Verilator</li></ul>
-      <a class="btn" href="https://github.com/soneesh07/axi4lite-cdc-bridge" aria-label="GitHub: AXI4-Lite CDC bridge">GitHub</a>
-    </article>
-    <article class="wide">
-      <div><h3>5-Stage Pipelined RV32I Processor</h3><p class="date">Aug–Dec 2026</p></div>
-      <p>Built in Verilog from a NAND gate up: 54 RTL modules, 37 base instructions and a memory-mapped I/O computer. The 5-stage pipeline has forwarding, load-use stalls and branch flushing.</p>
-      <ul class="chips stats" aria-label="Key numbers">
-        <li>CPI 1.43 (single-cycle: 1.00)</li><li>Matches single-cycle on 6 programs</li><li>60 self-checking testbenches</li><li>GitHub Actions CI</li>
-      </ul>
-      <ul class="chips tags" aria-label="Technologies"><li>Verilog</li><li>Icarus Verilog</li><li>GTKWave</li><li>GitHub Actions</li></ul>
-      <a class="btn" href="https://github.com/soneesh07/RISC-V-CPU" aria-label="GitHub: RV32I processor">GitHub</a>
-    </article>
-    <article>
-      <div><h3>FSM-Based 8-bit UART</h3><p class="date">Mar–Apr 2026</p></div>
-      <p>An 8-N-1 UART with separate TX and RX state machines. Fixed a receiver sampling race with a half-bit start delay.</p>
-      <ul class="chips stats" aria-label="Key numbers"><li>Self-checking TX→RX loopback</li><li>8 bytes, 0 errors</li></ul>
-      <ul class="chips tags" aria-label="Technologies"><li>Verilog</li><li>FSM</li><li>UART</li></ul>
-      <a class="btn" href="https://github.com/soneesh07/UART-Verilog" aria-label="GitHub: UART">GitHub</a>
-    </article>
-    <article>
-      <div><h3>Parameterized Synchronous FIFO 16x8</h3><p class="date">May–Jun 2026</p></div>
-      <p>A circular buffer with an occupancy counter and full/empty flags. Overflow and underflow protection verified in GTKWave.</p>
-      <ul class="chips stats" aria-label="Key numbers"><li>16x8</li></ul>
-      <ul class="chips tags" aria-label="Technologies"><li>Verilog</li><li>GTKWave</li></ul>
-      <a class="btn" href="https://github.com/soneesh07/Synchronous-fifo-verilog" aria-label="GitHub: synchronous FIFO">GitHub</a>
-    </article>
-  </div>
+<h2 id="h-projects">Projects</h2><div class="grid">
+<article><div class="cover" aria-hidden="true">AXI4-Lite</div><div class="body">
+<div><h3>AXI4-Lite Slave with Async-FIFO CDC Bridge</h3><p class="date">Nov–Dec 2026</p></div><p>An async-FIFO clock-domain-crossing bridge (Gray-coded pointers, 2-flop synchronizers) carrying AXI4-Lite between asynchronous clocks to a 16-register slave. Verified with a UVM 1.2 testbench on Questa: scoreboard, 17 SVA properties and functional coverage.</p><ul class="points"><li>64,487 checked transfers, 0 mismatches</li><li>14/14 injected bugs caught, 13 by UVM</li><li>8 clock ratios, incl. 100:101 drift, over 31 runs</li><li>4,309 cells in Yosys, 0 latches</li></ul><ul class="chips"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Yosys</li><li>Verilator</li></ul><a href="https://github.com/soneesh07/axi4lite-cdc-bridge" aria-label="GitHub: AXI4-Lite Slave with Async-FIFO CDC Bridge">View on GitHub</a></div></article>
+<article><div class="cover" aria-hidden="true">RV32I</div><div class="body">
+<div><h3>5-Stage Pipelined RV32I Processor</h3><p class="date">Aug–Dec 2026</p></div><p>Built in Verilog from a NAND gate up, into a memory-mapped I/O computer. The pipeline has forwarding, load-use stalls and branch flushing.</p><ul class="points"><li>1.43 CPI, against 1.00 single-cycle; matches single-cycle on 6 programs</li><li>54 RTL modules</li><li>37 base instructions</li><li>60 self-checking testbenches</li></ul><ul class="chips"><li>Verilog</li><li>Icarus Verilog</li><li>GTKWave</li><li>GitHub Actions CI</li></ul><a href="https://github.com/soneesh07/RISC-V-CPU" aria-label="GitHub: 5-Stage Pipelined RV32I Processor">View on GitHub</a></div></article>
+<article><div class="cover" aria-hidden="true">UART</div><div class="body">
+<div><h3>FSM-Based 8-bit UART</h3><p class="date">Mar–Apr 2026</p></div><p>An 8-N-1 UART with separate TX and RX state machines. Fixed a receiver sampling race with a half-bit start delay. Self-checking TX→RX loopback: 8 bytes, 0 errors.</p><ul class="chips"><li>Verilog</li></ul><a href="https://github.com/soneesh07/UART-Verilog" aria-label="GitHub: FSM-Based 8-bit UART">View on GitHub</a></div></article>
+<article><div class="cover" aria-hidden="true">FIFO</div><div class="body">
+<div><h3>Parameterized Synchronous FIFO 16x8</h3><p class="date">May–Jun 2026</p></div><p>A circular buffer with an occupancy counter and full/empty flags. Overflow and underflow protection verified in GTKWave.</p><ul class="chips"><li>Verilog</li><li>GTKWave</li></ul><a href="https://github.com/soneesh07/Synchronous-fifo-verilog" aria-label="GitHub: Parameterized Synchronous FIFO 16x8">View on GitHub</a></div></article></div>
 </div>
 </section>
 
 <section id="skills" aria-labelledby="h-skills">
 <div class="wrap">
   <h2 id="h-skills">Skills</h2>
-  <dl>
-    <dt>Digital design</dt><dd><ul class="chips"><li>RTL design</li><li>FSMs</li><li>FIFOs</li><li>Pipelining</li><li>Clock-domain crossing</li><li>AXI4-Lite</li></ul></dd>
-    <dt>Verification</dt><dd><ul class="chips"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Functional coverage</li><li>Bug injection</li></ul></dd>
-    <dt>Simulation and synthesis</dt><dd><ul class="chips"><li>Icarus Verilog</li><li>GTKWave</li><li>Verilator</li><li>Yosys</li></ul></dd>
-    <dt>Embedded</dt><dd><ul class="chips"><li>AVR ATmega32</li><li>ESP32</li><li>Raspberry Pi</li></ul></dd>
-    <dt>Languages</dt><dd><ul class="chips"><li>C</li><li>Embedded C</li><li>Verilog</li><li>SystemVerilog</li><li>Assembly</li><li>Python</li></ul></dd>
+  <dl class="skills">
+    <div><dt>Digital design</dt><dd><ul class="chips"><li>RTL design</li><li>FSMs</li><li>FIFOs</li><li>Pipelining</li><li>Clock-domain crossing</li><li>AXI4-Lite</li></ul></dd></div>
+    <div><dt>Verification</dt><dd><ul class="chips"><li>SystemVerilog</li><li>UVM 1.2</li><li>SVA</li><li>Questa</li><li>Functional coverage</li><li>Bug injection</li></ul></dd></div>
+    <div><dt>Simulation and synthesis</dt><dd><ul class="chips"><li>Icarus Verilog</li><li>GTKWave</li><li>Verilator</li><li>Yosys</li></ul></dd></div>
+    <div><dt>Embedded</dt><dd><ul class="chips"><li>AVR ATmega32</li><li>ESP32</li><li>Raspberry Pi</li></ul></dd></div>
+    <div><dt>Languages</dt><dd><ul class="chips"><li>C</li><li>Embedded C</li><li>Verilog</li><li>SystemVerilog</li><li>Assembly</li><li>Python</li></ul></dd></div>
   </dl>
 </div>
 </section>
