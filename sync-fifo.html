@@ -11,7 +11,7 @@
 <meta property="og:description" content="Parameterized Synchronous FIFO 16x8, a project by Dega Soneesh.">
 <meta property="og:url" content="https://soneesh07.github.io/sync-fifo.html">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23111114' stroke='%23ff6b4a' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='28' fill='%23ff6b4a'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f0a500'/%3E%3Cstop offset='1' stop-color='%23e8743b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a1a2a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EDS%3C/text%3E%3C/svg%3E">
 <script>
 (function(){var t='dark';try{var s=localStorage.getItem('theme-v2');if(s==='light'||s==='dark')t=s}catch(e){}
 document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js';})();
@@ -317,11 +317,12 @@ header nav{overflow:visible!important}
 .panels>.lab{grid-area:1/1;min-width:0;animation:none!important;opacity:1;translate:0 0;visibility:visible;transition:opacity .35s ease,translate .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .panels>.lab[hidden]{display:block!important;opacity:0;translate:0 14px;visibility:hidden;pointer-events:none;transition:opacity .25s ease,translate .25s ease,visibility 0s .25s}
 @media(prefers-reduced-motion:reduce){.panels>.lab,.panels>.lab[hidden],.tink{transition:none}.logo .lr,.brand:hover .lr,.brand:hover .lt{animation:none}}
-</style></head>
+</style><style>.logo{width:34px;height:34px;border-radius:9px;color:inherit;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.brand:hover .logo,.brand:focus-visible .logo{transform:rotate(-8deg) scale(1.08)}
+.labbtn.on{background:var(--a1);color:var(--on);box-shadow:0 0 18px -4px var(--a1)}@media(prefers-reduced-motion:reduce){.logo{transition:none}.brand:hover .logo{transform:none}}</style></head>
 <body>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="index.html#top" aria-label="Dega Soneesh, back to top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect class="lr" x="2" y="2" width="36" height="36" rx="9" fill="none" stroke="currentColor" stroke-width="2.5" pathLength="100"/><text x="20" y="27.5" text-anchor="middle" class="lt">DS</text></svg>Dega Soneesh</a>
+  <a class="brand" href="index.html#top" aria-label="Dega Soneesh, back to top"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0a500"/><stop offset="1" stop-color="#e8743b"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0a1a2a"/><text x="32" y="42" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="28" font-weight="700" text-anchor="middle" fill="url(#lg)">DS</text></svg>Dega Soneesh</a>
   <nav aria-label="Primary">
    <a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a>
   </nav>

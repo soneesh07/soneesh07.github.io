@@ -11,7 +11,7 @@
 <meta property="og:description" content="Electrical Engineering student at IIT Kharagpur. Projects in RTL design and verification.">
 <meta property="og:url" content="https://soneesh07.github.io/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23111114' stroke='%23ff6b4a' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='28' fill='%23ff6b4a'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f0a500'/%3E%3Cstop offset='1' stop-color='%23e8743b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a1a2a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EDS%3C/text%3E%3C/svg%3E">
 <script>
 (function(){var t='dark';try{var s=localStorage.getItem('theme-v2');if(s==='light'||s==='dark')t=s}catch(e){}
 document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js';})();
@@ -338,14 +338,15 @@ header nav{overflow:visible!important}
 .js .step>*{opacity:0;translate:0 14px;transition:opacity .6s ease .15s,translate .6s ease .15s}
 .js .step.in::before{transform:scale(1)}.js .step.in>*{opacity:1;translate:0 0}.js .step.in>:nth-child(2){transition-delay:.25s}.js .step.in>:nth-child(3){transition-delay:.35s}.js .step.in>:nth-child(4){transition-delay:.45s}
 @media(prefers-reduced-motion:reduce){.steps::before{transform:none;transition:none}.js .step::before{transform:none}.js .step>*{opacity:1;translate:none;transition:none}}
-</style></head>
+</style><style>.logo{width:34px;height:34px;border-radius:9px;color:inherit;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.brand:hover .logo,.brand:focus-visible .logo{transform:rotate(-8deg) scale(1.08)}
+.labbtn.on{background:var(--a1);color:var(--on);box-shadow:0 0 18px -4px var(--a1)}@media(prefers-reduced-motion:reduce){.logo{transition:none}.brand:hover .logo{transform:none}}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="#top" aria-label="Dega Soneesh, back to top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect class="lr" x="2" y="2" width="36" height="36" rx="9" fill="none" stroke="currentColor" stroke-width="2.5" pathLength="100"/><text x="20" y="27.5" text-anchor="middle" class="lt">DS</text></svg>Dega Soneesh</a>
+  <a class="brand" href="#top" aria-label="Dega Soneesh, back to top"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0a500"/><stop offset="1" stop-color="#e8743b"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0a1a2a"/><text x="32" y="42" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="28" font-weight="700" text-anchor="middle" fill="url(#lg)">DS</text></svg>Dega Soneesh</a>
   <nav aria-label="Primary">
    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </nav>
@@ -398,14 +399,9 @@ header nav{overflow:visible!important}
  </div>
 </section>
 
-<section id="lab" aria-labelledby="h-lab"><div class="wrap">
-  <p class="eyebrow rv">02 / Interactive lab</p><h2 id="h-lab" class="rv">Try the ideas yourself</h2>
-  <a class="card rv labtile" href="lab.html"><span><b>Open the lab</b><small>Pipeline hazards, async FIFO and UART frame, running in your browser</small></span><span class="chain" aria-hidden="true"><i>IF</i><i>ID</i><i>EX</i><i>MEM</i><i>WB</i></span><em aria-hidden="true">→</em></a>
-</div></section>
-
 <section id="skills" aria-labelledby="h-sk">
  <div class="wrap">
-  <p class="eyebrow rv">03 / Skills</p>
+  <p class="eyebrow rv">02 / Skills</p>
   <h2 id="h-sk" class="rv">Toolbox</h2>
   <p class="lead rv">What I design, verify and program with.</p>
   <div class="sk">
@@ -420,7 +416,7 @@ header nav{overflow:visible!important}
 
 <section id="education" aria-labelledby="h-ed">
  <div class="wrap">
-  <p class="eyebrow rv">04 / Education</p>
+  <p class="eyebrow rv">03 / Education</p>
   <h2 id="h-ed" class="rv">Where I study</h2>
   <div class="edu">
    <div class="steps">
@@ -440,6 +436,11 @@ header nav{overflow:visible!important}
   </div>
  </div>
 </section>
+
+<section id="lab" aria-labelledby="h-lab"><div class="wrap">
+  <p class="eyebrow rv">04 / Interactive lab</p><h2 id="h-lab" class="rv">Try the ideas yourself</h2>
+  <a class="card rv labtile" href="lab.html"><span><b>Open the lab</b><small>Pipeline hazards, async FIFO and UART frame, running in your browser</small></span><span class="chain" aria-hidden="true"><i>IF</i><i>ID</i><i>EX</i><i>MEM</i><i>WB</i></span><em aria-hidden="true">→</em></a>
+</div></section>
 
 <section id="contact" aria-labelledby="h-ct">
  <div class="wrap">
@@ -493,7 +494,7 @@ $$('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')}
 $$('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 
 /* active nav */
-if(io){var links=$$('nav a'),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+if(io){var links=[],so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
  $$('main section').forEach(function(s){so.observe(s)})}
 
 /* typed line */
@@ -549,5 +550,8 @@ nav.addEventListener('pointerover',function(e){var a=e.target.closest('a');if(a)
 nav.addEventListener('pointerleave',function(){to(cur())});nav.addEventListener('focusout',function(){to(cur())});
 new MutationObserver(function(){if(!nav.matches(':hover'))to(cur())}).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current']});
 addEventListener('resize',function(){to(cur())});if(document.fonts)document.fonts.ready.then(function(){to(cur())});to(cur())})();</script><script>(function(){var s=document.querySelectorAll('.steps,.step');if(!('IntersectionObserver' in window)){s.forEach(function(e){e.classList.add('in')});return}
-document.documentElement.classList.add('js');var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35,rootMargin:'0px 0px -8% 0px'});s.forEach(function(e){io.observe(e)})})();</script></body>
+document.documentElement.classList.add('js');var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35,rootMargin:'0px 0px -8% 0px'});s.forEach(function(e){io.observe(e)})})();</script><script>(function(){var ids=['projects','skills','education','lab','contact'].map(function(i){return document.getElementById(i)}).filter(Boolean),navA=[].slice.call(document.querySelectorAll('header nav a')),lab=document.querySelector('.labbtn'),t=0;
+function run(){t=0;var y=innerHeight*.35,cur=null;ids.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s.id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';
+navA.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur?'true':'false')});if(lab)lab.classList.toggle('on',cur==='lab')}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run()})();</script></body>
 </html>
