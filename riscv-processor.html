@@ -273,7 +273,20 @@ header .brand{margin-right:auto}
 @keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 .art .cell{animation:fill 4.8s linear infinite}
 @keyframes fill{0%,55%{fill:var(--a1);stroke:var(--a1)}63%,97%{fill:var(--panel);stroke:var(--muted)}100%{fill:var(--a1);stroke:var(--a1)}}
-@media(prefers-reduced-motion:reduce){.art .g,.art .cell{animation:none}.art .g{display:none}}</style></head>
+@media(prefers-reduced-motion:reduce){.art .g,.art .cell{animation:none}.art .g{display:none}}</style><style>.sw{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:8px}.sw a{white-space:nowrap;padding:10px 14px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;transition:color .25s,border-color .25s}
+.sw a:hover{color:var(--text);border-color:var(--line)}.sw a[aria-current]{color:var(--text);border-color:var(--a1);text-shadow:0 0 14px var(--a1)}
+.pgn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pgn a{border:1px solid var(--line);border-radius:6px;padding:16px;text-decoration:none;color:var(--text);background:var(--panel);transition:border-color .3s,box-shadow .3s}
+.pgn a:last-child{text-align:right}.pgn a:hover{border-color:var(--a1);box-shadow:0 0 24px -10px var(--a1)}.pgn small{display:block;color:var(--muted)}
+.wv{animation:fadeup 1.1s ease both;box-shadow:0 0 36px -8px var(--a1)}@keyframes fadeup{from{opacity:0;translate:0 24px}}
+@supports(animation-timeline:view()){.wv{animation:fadeup both linear;animation-timeline:view();animation-range:entry 0% cover 30%}}
+@media(prefers-reduced-motion:reduce){.wv{animation:none}}</style><style>.tw{overflow-x:auto}.tw table{border-collapse:collapse;width:100%;font:.9rem var(--mono)}.tw td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}.tw td:first-child{color:var(--a1)}
+.stages li{transition:box-shadow .3s,translate .3s}.stages li:hover{translate:0 -3px;box-shadow:0 0 16px -4px var(--a1)}
+.js .rise{opacity:0;translate:0 22px}.js .rise.in{opacity:1;translate:0 0;transition:opacity .6s,translate .6s}
+@media(prefers-reduced-motion:reduce){.js .rise{opacity:1;translate:none}}</style><style>.pgn a.pn{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 56px;overflow:hidden;background:radial-gradient(ellipse at 50% 140%,var(--glow),transparent 70%),var(--panel)}
+.pn b{font:700 1.1rem var(--head)}.pn em{font-style:normal;color:var(--a1);font-size:.85rem}.pn small{font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.pn span{position:absolute;top:50%;left:20px;translate:0 -50%;font-size:1.4rem;transition:left .3s,right .3s,color .3s}.pn.r span{left:auto;right:20px}
+.pn:hover span{left:12px;color:var(--a1)}.pn.r:hover span{left:auto;right:12px}
+@media(max-width:640px){.pgn{grid-template-columns:1fr}}</style></head>
 <body>
 <header class="top">
  <div class="wrap bar">
@@ -289,7 +302,7 @@ header .brand{margin-right:auto}
  <div id="prog" aria-hidden="true"></div>
 </header>
 <main class="pj"><div class="wrap">
-<p><a href="index.html#projects">← All projects</a></p>
+<nav class="sw" aria-label="Projects"><a href="cdc-bridge.html">CDC bridge</a><a href="riscv-processor.html" aria-current="page">RV32I CPU</a><a href="uart.html">UART</a><a href="sync-fifo.html">Sync FIFO</a></nav><p><a href="index.html#projects">← All projects</a></p>
 <h1>5-Stage Pipelined RV32I Processor</h1><p class="date">Aug – Dec 2026</p>
 <div class="art"><svg viewBox="0 0 400 130" role="img" aria-label="Five pipeline stages with forwarding"><rect x="14" y="62" width="60" height="40"/><text x="44" y="87">IF</text><rect x="92" y="62" width="60" height="40"/><text x="122" y="87">ID</text><rect x="170" y="62" width="60" height="40"/><text x="200" y="87">EX</text><rect x="248" y="62" width="60" height="40"/><text x="278" y="87">MEM</text><rect x="326" y="62" width="60" height="40"/><text x="356" y="87">WB</text><path class="f" d="M74 82h18"/><path class="g" pathLength="100" d="M74 82h18"/><path class="f" d="M152 82h18"/><path class="g" pathLength="100" d="M152 82h18"/><path class="f" d="M230 82h18"/><path class="g" pathLength="100" d="M230 82h18"/><path class="f" d="M308 82h18"/><path class="g" pathLength="100" d="M308 82h18"/><path class="f" d="M278 62C272 24 208 24 200 62M356 62C340 4 210 4 196 62"/><path class="g" pathLength="100" d="M278 62C272 24 208 24 200 62M356 62C340 4 210 4 196 62"/></svg></div>
 <div class="card"><p>Built in Verilog from a NAND gate up: 54 RTL modules and a memory-mapped I/O computer running the 37 base instructions. The 5-stage pipeline has forwarding, load-use stalls and branch flushing.</p>
@@ -300,8 +313,10 @@ header .brand{margin-right:auto}
     <a class="btn sm" href="https://github.com/soneesh07/RISC-V-CPU" target="_blank" rel="noopener">GitHub repo &#8599;</a>
    </div>
 </div>
-<section class="info"><h2>How it was built</h2><ul><li>Logic gates, multiplexers and decoders, starting from a NAND gate</li><li>Adders and ALUs</li><li>Flip-flops, registers, RAM, program counter and register file</li><li>Decoder, immediate generator and control unit</li><li>Single-cycle CPU, then a computer with memory-mapped I/O</li><li>5-stage pipeline, checked against the single-cycle CPU</li></ul></section><section class="info"><h2>The pipeline</h2><ol class="stages"><li>Fetch</li><li>Decode</li><li>Execute</li><li>Memory</li><li>Write back</li></ol><ul><li>Forwarding passes results from later stages back to the ALU inputs.</li><li>A load followed by a dependent instruction stalls the front of the pipeline.</li><li>A taken branch or jump flushes the instructions fetched after it.</li></ul></section><section class="info"><h2>Scope</h2><p>The design is verified in simulation only. It begins from the Nand2Tetris digital-design projects 1 to 3.</p></section><div class="wrap pgn"><a class="btn" href="index.html#projects">All projects</a><a class="btn" href="uart.html">Next: FSM-Based 8-bit UART →</a></div>
+<section class="info"><h2>How it was built</h2><ul><li>Logic gates, multiplexers and decoders, starting from a NAND gate</li><li>Adders and ALUs</li><li>Flip-flops, registers, RAM, program counter and register file</li><li>Decoder, immediate generator and control unit</li><li>Single-cycle CPU, then a computer with memory-mapped I/O</li><li>5-stage pipeline, checked against the single-cycle CPU</li></ul></section><section class="info"><h2>The pipeline</h2><ol class="stages"><li>Fetch</li><li>Decode</li><li>Execute</li><li>Memory</li><li>Write back</li></ol><ul><li>Forwarding passes results from later stages back to the ALU inputs.</li><li>A load followed by a dependent instruction stalls the front of the pipeline.</li><li>A taken branch or jump flushes the instructions fetched after it.</li></ul></section><section class="info"><h2>Scope</h2><p>The design is verified in simulation only. It begins from the Nand2Tetris digital-design projects 1 to 3.</p></section><section class="info"><h2>What it runs</h2><ul><li>All 37 RV32I base instructions</li><li>60 self-checking testbenches, run by GitHub Actions on the repo</li><li>Not supported yet: FENCE, ECALL, EBREAK, CSR instructions and the M, A, F and D extensions</li></ul></section><div class="wrap pgn"><a class="pn" href="cdc-bridge.html"><small>Previous · 01 / 04</small><b>AXI4-Lite Slave with Async-FIFO CDC Bridge</b><em>Nov – Dec 2026</em><span aria-hidden="true">←</span></a><a class="pn r" href="uart.html"><small>Next · 03 / 04</small><b>FSM-Based 8-bit UART</b><em>Mar – Apr 2026</em><span aria-hidden="true">→</span></a></div>
 </main>
 <script>(function(){var r=document.documentElement,b=document.getElementById('theme');b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}})})();</script>
-</body>
+<script>(function(){if(!window.IntersectionObserver)return;document.documentElement.classList.add('js');
+var io=new IntersectionObserver(function(l){var n=0;l.forEach(function(e){if(e.isIntersecting){e.target.style.transitionDelay=(n++*70)+'ms';e.target.classList.add('in');io.unobserve(e.target)}})});
+document.querySelectorAll('.pj .card>*,.info h2,.info p,.info li,.info tr,.pj .story li').forEach(function(el){el.classList.add('rise');io.observe(el)})})();</script></body>
 </html>

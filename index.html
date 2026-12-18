@@ -281,6 +281,23 @@ header .brand{margin-right:auto}
 .pf b{font:700 2rem var(--head);color:var(--a1)}.pf small{color:var(--muted);line-height:1.5}
 .pf i{margin-left:auto;font-style:normal;font-size:1.5rem;transition:translate .25s}.pt:hover .pf i{translate:6px;color:var(--a1)}
 @media(prefers-reduced-motion:reduce){.pt:hover .g{animation:none;opacity:0}}
+</style><style>
+.tl{background:radial-gradient(ellipse at 70% 110%,var(--glow),transparent 65%),var(--panel);transition:border-color .3s,box-shadow .3s}
+.tl:hover{border-color:var(--a1);box-shadow:0 0 28px -10px var(--a1)}
+.tl a.b{display:block;box-shadow:0 0 12px -3px var(--a1);transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s),box-shadow .3s,filter .3s}
+.tl a.b1,.tl a.b2{box-shadow:0 0 10px -4px var(--text)}
+.tl a.b:hover,.tl a.b:focus-visible{box-shadow:0 0 18px 0 var(--a1);filter:brightness(1.12)}
+.labtile{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:22px;text-decoration:none;color:var(--text);transition:border-color .3s,box-shadow .3s}
+.labtile:hover{border-color:var(--a1);box-shadow:0 0 28px -10px var(--a1)}.labtile b{display:block;font:700 1.3rem var(--head)}.labtile small{color:var(--muted)}
+.chain{display:flex;gap:6px;margin-left:auto}.chain i{font:600 .75rem var(--mono);font-style:normal;border:1px solid var(--line);border-radius:4px;padding:8px 6px;animation:lit 2.5s ease-in-out infinite}
+.chain i:nth-child(2){animation-delay:.3s}.chain i:nth-child(3){animation-delay:.6s}.chain i:nth-child(4){animation-delay:.9s}.chain i:nth-child(5){animation-delay:1.2s}
+@keyframes lit{15%{border-color:var(--a1);box-shadow:0 0 10px -2px var(--a1)}40%{border-color:var(--line);box-shadow:none}}
+.labtile em{font-style:normal;font-size:1.5rem}@media(prefers-reduced-motion:reduce){.chain i{animation:none}}
+</style><style>
+.cr{display:grid;columns:auto;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:28px}
+.cr li{display:flex;align-items:center;height:40px;padding:0;border:0;box-shadow:inset 0 -1px 0 var(--line)}
+.sk{grid-template-columns:repeat(6,minmax(0,1fr))}.sk>.card{grid-column:span 2}.sk>.card:nth-child(-n+2){grid-column:span 3}
+@media(max-width:760px){.sk>.card,.sk>.card:nth-child(-n+2){grid-column:1/-1}}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -321,12 +338,12 @@ header .brand{margin-right:auto}
   <h2 id="h-proj" class="rv">Things I built and verified</h2>
   <p class="lead rv">RTL written, simulated, checked and (where noted) synthesized. Open a project for the details.</p>
 
-  <div class="tl rv" role="img" aria-label="2026 project timeline: UART March to April, FIFO May to June, RV32I processor August to December, AXI4-Lite CDC bridge November to December">
+  <div class="tl rv" role="group" aria-label="2026 project timeline: UART March to April, FIFO May to June, RV32I processor August to December, AXI4-Lite CDC bridge November to December">
    <div class="m">Mar</div><div class="m">Apr</div><div class="m">May</div><div class="m">Jun</div><div class="m">Jul</div><div class="m">Aug</div><div class="m">Sep</div><div class="m">Oct</div><div class="m">Nov</div><div class="m">Dec</div>
-   <div class="b b1" style="grid-column:1/3;grid-row:2;--d:.1s"><span>UART</span></div>
-   <div class="b b2" style="grid-column:3/5;grid-row:3;--d:.25s"><span>FIFO 16x8</span></div>
-   <div class="b b3 i" style="grid-column:6/11;grid-row:4;--d:.4s"><span>RV32I processor</span></div>
-   <div class="b b4 l" style="grid-column:9/11;grid-row:5;--d:.55s"><span>AXI4-Lite CDC bridge</span></div>
+   <a class="b b1" href="uart.html" style="grid-column:1/3;grid-row:2;--d:.1s"><span>UART</span></a>
+   <a class="b b2" href="sync-fifo.html" style="grid-column:3/5;grid-row:3;--d:.25s"><span>FIFO 16x8</span></a>
+   <a class="b b3 l" href="riscv-processor.html" style="grid-column:6/11;grid-row:4;--d:.4s"><span>RV32I processor</span></a>
+   <a class="b b4 l" href="cdc-bridge.html" style="grid-column:9/11;grid-row:5;--d:.55s"><span>AXI4-Lite CDC bridge</span></a>
   </div>
 
   <div class="grid">
@@ -341,66 +358,10 @@ header .brand{margin-right:auto}
  </div>
 </section>
 
-<section id="lab" aria-labelledby="h-lab">
- <div class="wrap">
-  <p class="eyebrow rv">02 / Interactive lab</p>
-  <h2 id="h-lab" class="rv">Poke the ideas behind the projects</h2>
-  <p class="lead rv">Small models that run in your browser. They illustrate the concepts from my projects; they are not the output of my testbenches.</p>
-
-  <div class="tabs rv" role="tablist" aria-label="Interactive demos">
-   <button role="tab" id="t-fifo" aria-selected="true" aria-controls="p-fifo">Async FIFO / CDC</button>
-   <button role="tab" id="t-pipe" aria-selected="false" aria-controls="p-pipe" tabindex="-1">Pipeline hazards</button>
-   <button role="tab" id="t-uart" aria-selected="false" aria-controls="p-uart" tabindex="-1">UART frame</button>
-  </div>
-
-  <div class="lab rv" id="p-fifo" role="tabpanel" aria-labelledby="t-fifo">
-   <h3>Two clocks, one FIFO</h3>
-   <p class="note">Write and read run on independent clocks. Pointers cross as Gray code through 2-flop synchronizers, so only one bit changes per step. Make the write clock faster to fill it, slower to drain it.</p>
-   <div class="ctl">
-    <label>Write clock <input id="fw" type="range" min="1" max="20" step="0.1" value="10"><output id="fwo"></output></label>
-    <label>Read clock <input id="fr" type="range" min="1" max="20" step="0.1" value="6"><output id="fro"></output></label>
-    <button class="btn sm" id="fpause" type="button">Pause</button>
-    <button class="btn sm" id="fdrift" type="button">Set 100:101</button>
-   </div>
-   <div class="cells" id="cells" aria-hidden="true"></div>
-   <div class="ptrs">
-    <div class="reg">Write pointer (binary / Gray)<b id="wp"></b></div>
-    <div class="reg">Read pointer (binary / Gray)<b id="rp"></b></div>
-    <div class="reg">Read ptr synced into write domain (ff1 &rarr; ff2)<b class="t" id="rs"></b></div>
-    <div class="reg">Write ptr synced into read domain (ff1 &rarr; ff2)<b class="t" id="ws"></b></div>
-   </div>
-   <p class="sum" aria-live="polite"><span class="flag" id="ffull">FULL</span><span class="flag" id="fempty">EMPTY</span> last increment flipped <b id="fb">0</b> bit(s) in binary vs <b id="fg">0</b> in Gray &middot; fill <b id="fl">0</b>/8</p>
-  </div>
-
-  <div class="lab" id="p-pipe" role="tabpanel" aria-labelledby="t-pipe" hidden>
-   <h3>Five stages, three situations</h3>
-   <p class="note">IF, ID, EX, MEM, WB. Pick a short program and step through it. Forwarding hides most dependencies, a load-use needs one stall, and a taken branch flushes the two wrong-path instructions. A toy example, so its cycle counts are not my measured CPI.</p>
-   <div class="ctl">
-    <div class="tabs" id="scs" style="margin:0" role="group" aria-label="Scenario">
-     <button type="button" data-s="fwd" aria-pressed="true" aria-selected="true">Forwarding</button>
-     <button type="button" data-s="lu" aria-selected="false">Load-use stall</button>
-     <button type="button" data-s="br" aria-selected="false">Taken branch</button>
-    </div>
-    <button class="btn sm" id="pplay" type="button">Play</button>
-    <button class="btn sm" id="pstep" type="button">Step</button>
-    <button class="btn sm" id="preset" type="button">Reset</button>
-   </div>
-   <div class="pipe" id="pipe" aria-label="Pipeline diagram"></div>
-   <p class="sum" id="pcode"></p>
-   <p class="sum" aria-live="polite" id="psum"></p>
-  </div>
-
-  <div class="lab uart" id="p-uart" role="tabpanel" aria-labelledby="t-uart" hidden>
-   <h3>An 8-N-1 frame</h3>
-   <p class="note">One start bit, eight data bits sent LSB first, no parity, one stop bit. The receiver detects the falling edge, waits half a bit to land in the middle of the start bit, then samples every full bit time (teal dots).</p>
-   <div class="ctl">
-    <label>Type one character (ASCII)<input id="uc" type="text" maxlength="1" value="A" aria-label="Character to transmit" autocomplete="off"></label>
-   </div>
-   <svg id="usvg" viewBox="0 0 500 130" role="img" aria-label="UART waveform"></svg>
-   <p class="sum" id="usum" aria-live="polite"></p>
-  </div>
- </div>
-</section>
+<section id="lab" aria-labelledby="h-lab"><div class="wrap">
+  <p class="eyebrow rv">02 / Interactive lab</p><h2 id="h-lab" class="rv">Try the ideas yourself</h2>
+  <a class="card rv labtile" href="lab.html"><span><b>Open the lab</b><small>Pipeline hazards, async FIFO and UART frame, running in your browser</small></span><span class="chain" aria-hidden="true"><i>IF</i><i>ID</i><i>EX</i><i>MEM</i><i>WB</i></span><em aria-hidden="true">→</em></a>
+</div></section>
 
 <section id="skills" aria-labelledby="h-sk">
  <div class="wrap">
@@ -535,86 +496,6 @@ if(io){var links=$$('nav a'),so=new IntersectionObserver(function(es){es.forEach
  function loop(ms){if(on)draw(ms);requestAnimationFrame(loop)}
  if(RM)draw();else{loop();if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c)}})();
 
-/* tabs */
-var tabs=$$('[role=tab]'),panels=['p-fifo','p-pipe','p-uart'];
-function pick(t){tabs.forEach(function(b){var s=b===t;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!s});if(t.id==='t-uart')uart()}
-tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();pick(n)}})});
-
-/* async FIFO */
-(function(){var D=8,mem=[],wb=0,rb=0,rg1=0,rg2=0,wg1=0,wg2=0,cnt=0,paused=RM,tw=0,tr=0,fb=0,fg=0,last=0;
- var g=function(b){return b^(b>>1)},pc=function(v){var n=0;while(v){n+=v&1;v>>=1}return n},bin=function(v){return('0000'+v.toString(2)).slice(-4)};
- var cells=$('#cells'),fw=$('#fw'),fr=$('#fr');
- for(var i=0;i<D;i++){var d=document.createElement('div');d.className='cell';cells.appendChild(d)}
- var full=function(){return g(wb)===(rg2^12)},empty=function(){return g(rb)===wg2};
- function wt(){rg1=g(rb);rg2=rg1;/* placeholder replaced below */}
- function wtick(){var f=full();rg2=rg1;rg1=g(rb);if(!f){var o=wb;mem[wb&7]=cnt=(cnt+1)%100;wb=(wb+1)&15;fb=pc(o^wb);fg=pc(g(o)^g(wb))}}
- function rtick(){var e=empty();wg2=wg1;wg1=g(wb);if(!e){rb=(rb+1)&15}}
- function fixr(){/* keep write-domain sync regs ordered correctly */}
- function show(){var n=(wb-rb)&15;for(var i=0;i<D;i++){var c=cells.children[i],occ=((i-(rb&7))&7)<n||(n===8);c.className='cell'+(occ?' on':'')+((wb&7)===i?' w':'');c.innerHTML=(occ?(mem[i]!=null?mem[i]:''):'')+((wb&7)===i?'<em>W</em>':((rb&7)===i?'<em>R</em>':''))}
-  $('#wp').innerHTML=bin(wb)+' / <span class="h">'+bin(g(wb))+'</span>';$('#rp').innerHTML=bin(rb)+' / <span class="h">'+bin(g(rb))+'</span>';
-  $('#rs').textContent=bin(rg1)+' → '+bin(rg2);$('#ws').textContent=bin(wg1)+' → '+bin(wg2);
-  $('#ffull').classList.toggle('y',full());$('#fempty').classList.toggle('y',empty());$('#fb').textContent=fb;$('#fg').textContent=fg;$('#fl').textContent=n}
- function lab(){$('#fwo').textContent=(+fw.value).toFixed(1)+' Hz (illustrative)';$('#fro').textContent=(+fr.value).toFixed(1)+' Hz (illustrative)'}
- fw.addEventListener('input',lab);fr.addEventListener('input',lab);lab();
- $('#fpause').addEventListener('click',function(){paused=!paused;this.textContent=paused?'Play':'Pause'});
- $('#fdrift').addEventListener('click',function(){fw.value=10;fr.value=10.1;lab()});
- $('#fpause').textContent=paused?'Play':'Pause';
- var prev=0;function loop(t){var dt=Math.min(.1,(t-prev)/1000);prev=t;
-  if(!paused&&!$('#p-fifo').hidden){tw+=dt;tr+=dt;var pw=1/fw.value,pr=1/fr.value;
-   while(tw>=pw){tw-=pw;wtick()}while(tr>=pr){tr-=pr;rtick()}show()}
-  requestAnimationFrame(loop)}
- show();requestAnimationFrame(loop);
- $('#pstep'); window.__fifoStep=function(){wtick();rtick();show()};
- if(RM){$('#fpause').addEventListener('click',function(){})}
-})();
-
-/* pipeline */
-(function(){var S={
- fwd:[{m:'add',s:'add x1,x2,x3',k:'a',rd:1,rs:[2,3]},{m:'sub',s:'sub x4,x1,x5',k:'a',rd:4,rs:[1,5]},{m:'and',s:'and x6,x4,x1',k:'a',rd:6,rs:[4,1]},{m:'or',s:'or x7,x6,x4',k:'a',rd:7,rs:[6,4]}],
- lu:[{m:'lw',s:'lw x1,0(x2)',k:'l',rd:1,rs:[2]},{m:'add',s:'add x3,x1,x4',k:'a',rd:3,rs:[1,4]},{m:'sub',s:'sub x5,x3,x6',k:'a',rd:5,rs:[3,6]},{m:'or',s:'or x7,x5,x1',k:'a',rd:7,rs:[5,1]}],
- br:[{m:'addi',s:'addi x1,x0,1',k:'a',rd:1,rs:[0]},{m:'beq',s:'beq x1,x1,L',k:'b',rd:0,rs:[1,1],to:4},{m:'addi',s:'addi x2,x0,2  (wrong path)',k:'a',rd:2,rs:[0]},{m:'addi',s:'addi x3,x0,3  (wrong path)',k:'a',rd:3,rs:[0]},{m:'add',s:'L: add x4,x1,x1',k:'a',rd:4,rs:[1,1]}]};
- var N=['IF','ID','EX','MEM','WB'],cur='fwd',cols=[],shown=1,timer=null,stalls=0,fl=0;
- function cl(x){return x&&{i:x.i,b:x.b}}
- function sim(p){var pc=0,st=[null,null,null,null,null],out=[];stalls=0;fl=0;
-  function fetch(){return pc<p.length?{i:pc++}:null}
-  st[0]=fetch();
-  for(var c=0;c<40;c++){if(!st.some(Boolean))break;out.push(st.map(function(x){return x&&{i:x.i,b:x.b,h:x.h}}));
-   var F=st[0],Dd=st[1],E=st[2],M=st[3],ok=function(x){return x&&x.i!=null&&!x.b};
-   var stall=ok(Dd)&&ok(E)&&p[E.i].k==='l'&&p[Dd.i].rs.indexOf(p[E.i].rd)>-1&&p[E.i].rd!==0;
-   var flush=ok(E)&&p[E.i].k==='b';
-   if(stall){stalls++;st=[F&&{i:F.i,h:1},{i:Dd.i,h:1},{b:'bubble'},cl(E),cl(M)]}
-   else if(flush){fl+=2;pc=p[E.i].to;st=[fetch(),{b:'flush',i:F&&F.i},{b:'flush',i:Dd&&Dd.i},cl(E),cl(M)]}
-   else{var nf=fetch();st=[nf,cl(F),cl(Dd),cl(E),cl(M)]}}
-  return out}
- function cell(p,x){if(!x)return['',''];if(x.b==='bubble')return['bubble','s'];if(x.b==='flush')return['✕ '+(x.i!=null?p[x.i].m:''),'x'];return[p[x.i].m,x.h?'h':'f']}
- function render(){var p=S[cur],h='<table><tbody>';
-  for(var r=0;r<5;r++){h+='<tr><th scope="row">'+N[r]+'</th>';for(var c=0;c<cols.length;c++){var v=c<shown?cell(p,cols[c][r]):['',''];h+='<td class="'+v[1]+'">'+v[0]+'</td>'}h+='</tr>'}
-  $('#pipe').innerHTML=h+'</tbody></table>';
-  $('#pcode').textContent=p.map(function(q,i){return(i+1)+': '+q.s}).join('   |   ');
-  $('#psum').innerHTML='cycle <b>'+shown+'</b>/'+cols.length+' &middot; load-use stalls <b>'+stalls+'</b> &middot; flushed wrong-path instructions <b>'+fl+'</b>'}
- function load(s){cur=s;stop();cols=sim(S[cur]);shown=1;$$('#scs button').forEach(function(b){var on=b.dataset.s===s;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});render()}
- function stop(){clearInterval(timer);timer=null;$('#pplay').textContent='Play'}
- function step(){if(shown<cols.length){shown++;render()}else stop()}
- $$('#scs button').forEach(function(b){b.addEventListener('click',function(){load(b.dataset.s)})});
- $('#pstep').addEventListener('click',function(){stop();step()});
- $('#preset').addEventListener('click',function(){load(cur)});
- $('#pplay').addEventListener('click',function(){if(timer){stop();return}if(shown>=cols.length)shown=1;this.textContent='Pause';timer=setInterval(function(){step();if(shown>=cols.length)stop()},650)});
- load('fwd')})();
-
-/* UART */
-function uart(){var inp=$('#uc'),ch=inp.value||'A',code=ch.charCodeAt(0)&255,bits=[];for(var i=0;i<8;i++)bits.push((code>>i)&1);
- var seq=[1,0].concat(bits,[1,1]),lab=['IDLE','START'].concat(bits.map(function(_,i){return'D'+i}),['STOP','IDLE']),sw=500/12,hi=28,lo=88,d='M0 '+hi,cur=1,s='';
- for(var i=0;i<seq.length;i++){var x0=i*sw,x1=(i+1)*sw,y=seq[i]?hi:lo;if(i===0)d='M0 '+y;else if(seq[i]!==seq[i-1])d+=' L'+x0+' '+y;d+=' L'+x1+' '+y}
- s+='<defs><linearGradient id="ug" x1="0" x2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>';
- for(i=0;i<=12;i++)s+='<line class="gr" x1="'+(i*sw)+'" y1="14" x2="'+(i*sw)+'" y2="104"/>';
- for(i=0;i<12;i++)s+='<text class="l" x="'+(i*sw+sw/2)+'" y="120">'+lab[i]+'</text>';
- s+='<path class="wf" pathLength="1" d="'+d+'"/>';
- s+='<line x1="'+sw+'" y1="8" x2="'+(sw*1.5)+'" y2="8" stroke="var(--teal)" stroke-width="2"/><text class="l" x="'+(sw*1.25)+'" y="6" style="fill:var(--teal)">½ bit</text>';
- for(i=1;i<=9;i++)s+='<circle class="sp" cx="'+(i*sw+sw/2)+'" cy="'+(seq[i]?hi:lo)+'" r="4.5" style="animation-delay:'+(.9+i*.14)+'s"/>';
- $('#usvg').innerHTML=s;
- var b=bits.slice().reverse().join(''),hx=('0'+code.toString(16).toUpperCase()).slice(-2);
- $('#usum').innerHTML='\''+(code<32||code>126?'?':ch.replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'\' = 0x'+hx+' = <b>'+b+'</b> &rarr; sent LSB first: <b>'+bits.join(' ')+'</b>'}
-$('#uc').addEventListener('input',uart);$('#uc').addEventListener('focus',function(){this.select()});uart();
 })();
 </script>
 <script>document.querySelectorAll('.grid article').forEach(function(a){var l=a.querySelector('.tile');a.addEventListener('click',function(e){if(!e.target.closest('a')&&!String(getSelection()))location.href=l.getAttribute('href')})});</script></body>
