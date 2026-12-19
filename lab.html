@@ -320,6 +320,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(hover:none){.lit{border-color:var(--a1)!important;box-shadow:0 0 26px -10px var(--a1)!important}.pt.lit .tile{color:var(--a1)}.pt.lit .pf i{translate:6px 0}.pn.lit::after{opacity:1;--x:50%;--y:120%}
 .pt:active,.pn:active,.labtile:active{transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){.bn i{animation:none}.brand:hover .bn i{animation:none}}
+</style><style>
+.tabs{flex-wrap:wrap}
+.bits{display:flex;gap:6px}.bt{width:36px;height:42px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:4px;font:600 1rem var(--mono);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.bt:hover:not(:disabled){border-color:var(--a1)}.bt.on{background:var(--a1);border-color:var(--a1);color:var(--on)}.bt.out{cursor:default;opacity:1;color:var(--muted)}.bt.out.on{color:var(--on)}
+.ar{display:grid;grid-template-columns:1.6rem auto minmax(0,1fr);align-items:center;gap:10px 16px;margin:10px 0}.ar b{font:700 1.1rem var(--head)}.ar output{font:600 .9rem var(--mono);color:var(--text)}
+.ar.dim .bits{opacity:.35}.ops{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;padding:14px 0;border-block:1px solid var(--line)}
+.ops .btn[aria-pressed=true]{background:var(--a1);border-color:var(--a1);color:var(--on)}.ops small{opacity:.7;font:.7rem var(--mono)}
+.prs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.prs .btn[aria-pressed=true]{border-color:var(--a1);box-shadow:0 0 14px -6px var(--a1)}
+.fifo2{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:20px;align-items:center;margin:18px 0}@media(max-width:760px){.fifo2{grid-template-columns:1fr}}
+.fifo2 figure{margin:0}.fifo2 figcaption{color:var(--muted);font-size:.82rem;margin-top:6px}#fstrip{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+#ring .seg{fill:none;stroke:var(--line);stroke-width:15;transition:stroke .25s}#ring .seg.on{stroke:var(--a1)}#ring .gl{font:8px var(--mono);fill:var(--muted);text-anchor:middle}
+#ring .wm{fill:var(--a1);stroke:var(--bg);stroke-width:2;transition:cx .25s,cy .25s}#ring .rm{fill:var(--text);stroke:var(--bg);stroke-width:2;transition:cx .25s,cy .25s}#ring .ct{font:600 11px var(--mono);fill:var(--text);text-anchor:middle}
+.sp.bad{fill:#ff5470;stroke:#ff5470}
+.dp{overflow-x:auto;margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.dp svg{display:block;min-width:660px;width:100%;height:auto}
+.dp .bx{fill:var(--bg);stroke:var(--muted);stroke-width:1.2}.dp .rg{fill:var(--line);stroke:var(--muted);stroke-width:1}.dp text{fill:var(--text);font:11px var(--mono);text-anchor:middle}.dp .sm{fill:var(--muted);font-size:9px}
+.dp .df{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.55}.dp .fw{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 4}
+.dp .fw.on{stroke:var(--a1);stroke-dasharray:14 6;animation:dpflow .7s linear infinite;filter:drop-shadow(0 0 3px var(--glow))}.dp .fw.on.ctl{stroke:#ff8a6b}
+@keyframes dpflow{to{stroke-dashoffset:-20}}.dp .mn{font:600 12px var(--mono);fill:var(--a1)}.dp .mn.h{fill:var(--muted)}.dp .mn.s,.dp .mn.x{fill:#ff5470}
+@media(prefers-reduced-motion:reduce){.dp .fw.on{animation:none}}
 </style></head>
 <body>
 <header class="top">
@@ -341,6 +360,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <button role="tab" id="t-pipe" aria-selected="true" aria-controls="p-pipe">Pipeline hazards</button>
    <button role="tab" id="t-fifo" aria-selected="false" tabindex="-1" aria-controls="p-fifo">Async FIFO / CDC</button>
    <button role="tab" id="t-uart" aria-selected="false" aria-controls="p-uart" tabindex="-1">UART frame</button>
+   <button role="tab" id="t-alu" aria-selected="false" aria-controls="p-alu" tabindex="-1">8-bit ALU</button>
   </div>
 
   <div class="panels">
@@ -353,7 +373,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button class="btn sm" id="fpause" type="button">Pause</button>
     <button class="btn sm" id="fdrift" type="button">Set 100:101</button>
    </div>
+   <div class="prs" id="fpre" role="group" aria-label="Clock ratio presets (write : read)"><span class="muted">Ratios from my testbench (write : read)</span></div>
    <div class="cells" id="cells" aria-hidden="true"></div>
+   <div class="fifo2"><figure class="ringf"><svg id="ring" viewBox="0 0 220 220" role="img" aria-label="Pointer ring: 16 pointer positions with the write and read pointers"></svg><figcaption>4-bit pointers count 0 to 15 around the ring. The extra top bit tells full (8 apart) from empty (equal).</figcaption></figure>
+   <figure class="stripf"><canvas id="fstrip" width="1120" height="320" role="img" aria-label="Waveform strip of both clocks and both Gray-coded pointers"></canvas><figcaption>Clocks are drawn from the slider rates; the pointer lanes come from the live simulation.</figcaption></figure></div>
    <div class="ptrs">
     <div class="reg">Write pointer (binary / Gray)<b id="wp"></b></div>
     <div class="reg">Read pointer (binary / Gray)<b id="rp"></b></div>
@@ -377,6 +400,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <div class="pbar" role="group" aria-label="Playback controls"><button class="btn pri" id="pplay" type="button">Play</button><button class="btn" id="pstep" type="button">Step</button><button class="btn" id="preset" type="button">Reset</button></div>
    <p class="sum" id="pcode"></p>
    <p class="sum" aria-live="polite" id="psum"></p>
+   <div class="dp" id="dp"></div><p class="sum" id="dpnote" aria-live="polite"></p>
   </div>
 
   <div class="lab uart" id="p-uart" role="tabpanel" aria-labelledby="t-uart" hidden>
@@ -385,9 +409,28 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <div class="ctl">
     <label>Type one character (ASCII)<input id="uc" type="text" maxlength="1" value="A" aria-label="Character to transmit" autocomplete="off"></label>
    </div>
+   <div class="ctl" id="uctl">
+    <label>Baud rate <input id="ubaud" type="range" min="0" max="6" step="1" value="3"><output id="ubo"></output></label>
+    <label>Receiver sample point <input id="usamp" type="range" min="0" max="100" step="1" value="50"><output id="uso"></output></label>
+    <label>Receiver clock error <input id="uerr" type="range" min="-8" max="8" step="0.5" value="0"><output id="ueo"></output></label>
+    <button class="btn sm" id="ureset" type="button">Reset</button>
+   </div>
    <svg id="usvg" viewBox="0 0 500 130" role="img" aria-label="UART waveform"></svg>
    <p class="sum" id="usum" aria-live="polite"></p>
+   <p class="sum" id="ubsum" aria-live="polite"></p>
   </div>
+  <div class="lab" id="p-alu" role="tabpanel" aria-labelledby="t-alu" hidden>
+   <h3>An 8-bit ALU</h3>
+   <p class="note">The same eight operations as my Verilog ALU, chosen by a 3-bit select. Click the bits of A and B to flip them, then pick an operation. Like the real design, the output is combinational: it changes the moment an input does, and results wrap to 8 bits.</p>
+   <div class="ar"><b>A</b><div class="bits" id="alu-a"></div><output id="alu-ta"></output></div>
+   <div class="ar" id="alu-rb"><b>B</b><div class="bits" id="alu-b"></div><output id="alu-tb"></output></div>
+   <div class="ops" id="alu-ops" role="group" aria-label="Operation"></div>
+   <div class="ar res"><b>Y</b><div class="bits" id="alu-y"></div><output id="alu-ty"></output></div>
+   <p class="sum" id="alu-sum" aria-live="polite"></p>
+   <div class="prs" role="group" aria-label="Example inputs"><button class="btn sm" type="button" data-p="10,5">My test: A=10, B=5</button><button class="btn sm" type="button" data-p="255,1">Wrap-around: 255, 1</button><button class="btn sm" type="button" data-p="0,0">Clear</button><button class="btn sm" type="button" data-p="r">Random</button></div>
+   <p><a class="al" href="alu.html">About the ALU project</a></p>
+  </div>
+
  </div>
 </div>
 </section>
@@ -451,7 +494,7 @@ tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.add
   for(var r=0;r<5;r++){h+='<tr><th scope="row">'+N[r]+'</th>';for(var c=0;c<cols.length;c++){var v=c<shown?cell(p,cols[c][r]):['',''];h+='<td class="'+v[1]+(c===shown-1?' n':'')+'">'+v[0]+'</td>'}h+='</tr>'}
   $('#pipe').innerHTML=h+'</tbody></table>';
   $('#pcode').textContent=p.map(function(q,i){return(i+1)+': '+q.s}).join('   |   ');
-  $('#psum').innerHTML='cycle <b>'+shown+'</b>/'+cols.length+' &middot; load-use stalls <b>'+stalls+'</b> &middot; flushed wrong-path instructions <b>'+fl+'</b>'}
+  $('#psum').innerHTML='cycle <b>'+shown+'</b>/'+cols.length+' &middot; load-use stalls <b>'+stalls+'</b> &middot; flushed wrong-path instructions <b>'+fl+'</b>';window.__pipeState={p:p,col:cols[shown-1]||[]};document.dispatchEvent(new Event('pipe-render'))}
  function load(s){cur=s;stop();cols=sim(S[cur]);shown=1;$$('#scs button').forEach(function(b){var on=b.dataset.s===s;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});render()}
  function stop(){clearInterval(timer);timer=null;$('#pplay').textContent='Play'}
  function step(){if(shown<cols.length){shown++;render()}else stop()}
@@ -492,5 +535,98 @@ new MutationObserver(upd).observe(nav,{attributes:true,subtree:true,attributeFil
 addEventListener('resize',upd);if(document.fonts)document.fonts.ready.then(upd);upd()})();</script><script>(function(){document.querySelectorAll('.tabs').forEach(function(t){var k=document.createElement('span');k.className='tink';t.appendChild(k);
 function go(){var a=t.querySelector('[aria-selected="true"]');if(!a)return;k.style.width=a.offsetWidth+'px';k.style.transform='translateX('+a.offsetLeft+'px)'}
 new MutationObserver(go).observe(t,{attributes:true,subtree:true,attributeFilter:['aria-selected']});addEventListener('resize',go);if(document.fonts)document.fonts.ready.then(go);go()})})();</script><script>(function(){var b=document.querySelector('.brand');if(!b)return;var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()})[0];if(!n)return;
-var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n)})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script></body>
+var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n)})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script><script>(function(){
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function hex(v){return '0x'+('0'+v.toString(16).toUpperCase()).slice(-2)}
+/* ALU */
+(function(){var OPS=[['ADD','+',function(a,b){return a+b}],['SUB','−',function(a,b){return a-b}],['AND','&',function(a,b){return a&b}],['OR','|',function(a,b){return a|b}],['XOR','^',function(a,b){return a^b}],['NOT','~',function(a){return ~a}],['SHL','<< 1',function(a){return a<<1}],['SHR','>> 1',function(a){return a>>1}]];
+var A=10,B=5,op=0,rows={a:$('#alu-a'),b:$('#alu-b'),y:$('#alu-y')},ob=$('#alu-ops');
+function mk(row,key){for(var i=7;i>=0;i--){var b=document.createElement('button');b.type='button';b.className='bt'+(key==='y'?' out':'');b.dataset.i=i;b.setAttribute('aria-label',key.toUpperCase()+' bit '+i);
+ if(key==='y')b.disabled=true;else b.addEventListener('click',function(){var k=+this.dataset.i;if(key==='a')A^=1<<k;else B^=1<<k;draw()});row.appendChild(b)}}
+mk(rows.a,'a');mk(rows.b,'b');mk(rows.y,'y');
+OPS.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.className='btn sm';b.innerHTML=o[0]+' <small>'+('00'+i.toString(2)).slice(-3)+'</small>';b.addEventListener('click',function(){op=i;draw()});ob.appendChild(b)});
+function draw(){var raw=OPS[op][2](A,B),y=raw&255,un=op>=5;
+ [['a',A],['b',B],['y',y]].forEach(function(r){[].forEach.call(rows[r[0]].children,function(b){var on=(r[1]>>(+b.dataset.i))&1;b.textContent=on;b.classList.toggle('on',!!on)})});
+ $('#alu-ta').textContent=hex(A)+'  ('+A+')';$('#alu-tb').textContent=hex(B)+'  ('+B+')';$('#alu-ty').textContent=hex(y)+'  ('+y+')';$('#alu-rb').classList.toggle('dim',un);
+ [].forEach.call(ob.children,function(b,i){b.setAttribute('aria-pressed',i===op)});
+ var ex=op===5?'~'+A:op>5?A+' '+OPS[op][1]:A+' '+OPS[op][1]+' '+B;
+ $('#alu-sum').innerHTML='sel = <b>'+('00'+op.toString(2)).slice(-3)+'</b> &rarr; '+OPS[op][0]+': '+ex+' = '+raw+(raw!==y?', which wraps to <b>'+y+'</b> in 8 bits':'')+(un?' &middot; B is ignored for this operation':'')}
+document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.p;if(p==='r'){A=Math.random()*256|0;B=Math.random()*256|0}else{var s=p.split(',');A=+s[0];B=+s[1]}draw()})});draw()})();
+/* UART: baud rate, sample point, receiver clock error */
+(function(){var BR=[1200,2400,4800,9600,19200,57600,115200],bs=$('#ubaud'),sp=$('#usamp'),er=$('#uerr'),svg=$('#usvg');
+function model(){var ch=$('#uc').value||'A',code=ch.charCodeAt(0)&255,bits=[];for(var i=0;i<8;i++)bits.push((code>>i)&1);
+ var seq=[1,0].concat(bits,[1,1]),s=sp.value/100,e=er.value/100,out=[],val=0,at=function(k){return k<0?1:k>11?1:seq[k]};
+ for(var j=0;j<8;j++){var T=(1+j+s)*(1+e),idx=1+Math.floor(T),fr=T-Math.floor(T),zone=fr<.08||fr>.92,read=fr<.08?at(idx-1):fr>.92?at(idx+1):at(idx);
+  out.push({T:T,idx:idx,lvl:at(idx),read:read,ok:read===bits[j],zone:zone});val|=read<<j}
+ return{bits:bits,code:code,out:out,val:val,s:s,e:e}}
+var uo=null;function decorate(){if(uo)uo.disconnect();var m=model(),sw=500/12,hi=28,lo=88;
+ [].slice.call(svg.querySelectorAll('.sp')).forEach(function(c){c.remove()});
+ m.out.forEach(function(o,j){var x=Math.max(2,Math.min(498,sw+o.T*sw));var c=el('circle',{class:'sp'+(o.ok?'':' bad'),cx:x,cy:o.lvl?hi:lo,r:4.5},svg);c.style.animationDelay=(.2+j*.08)+'s'});
+ var ln=svg.querySelector('line[stroke="var(--teal)"]'),tx=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return /bit$/.test(t.textContent)&&t.style.fill})[0];
+ if(ln){ln.setAttribute('x2',sw+m.s*sw)}if(tx){tx.setAttribute('x',sw+m.s*sw/2);tx.textContent=Math.round(m.s*100)+'% of a bit'}
+ var bd=BR[+bs.value],bt=1e6/bd;$('#ubo').textContent=bd+' baud';$('#uso').textContent=Math.round(m.s*100)+'% into the bit';$('#ueo').textContent=(m.e>0?'+':'')+(m.e*100).toFixed(1)+'%';
+ var bad=m.out.filter(function(o){return !o.ok}).length,zone=m.out.some(function(o){return o.zone}),got=m.val,ok=got===m.code;
+ $('#ubsum').innerHTML='At <b>'+bd+'</b> baud one bit lasts <b>'+bt.toFixed(1)+' &micro;s</b>, a 10-bit frame <b>'+(bt*10/1000).toFixed(2)+' ms</b>, and the receiver samples <b>'+(bt*m.s).toFixed(1)+' &micro;s</b> after the start edge, then every bit time. Receiver read <b>'+hex(got)+'</b> &mdash; '+(ok?'<b>matches</b> the byte sent.':'<b style="color:#ff5470">does not match</b> '+hex(m.code)+' ('+bad+' wrong bit'+(bad>1?'s':'')+').')+(zone?' Some samples land right on a bit boundary, the same kind of race my receiver fixed with its half-bit delay.':'')+' <span class="muted">(Simplified model.)</span>';
+ if(uo)uo.observe(svg,{childList:true})}
+[bs,sp,er,$('#uc')].forEach(function(e){e.addEventListener('input',function(){setTimeout(decorate,0)})});
+$('#ureset').addEventListener('click',function(){bs.value=3;sp.value=50;er.value=0;decorate()});
+uo=new MutationObserver(function(){decorate()});decorate()})();
+/* async FIFO: ratio presets, pointer ring, waveform strip */
+(function(){var fw=$('#fw'),fr=$('#fr'),box=$('#fpre'),P=[['1:1',1,1],['2:1',2,1],['1:2',1,2],['5:3',5,3],['3:5',3,5],['10:1',10,1],['1:10',1,10],['100:101',100,101]],btns=[];
+function fire(e){e.dispatchEvent(new Event('input',{bubbles:true}))}
+P.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=p[1]+' : '+p[2];b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',function(){var M=18,w,r;if(p[1]>=p[2]){w=M;r=M*p[2]/p[1]}else{r=M;w=M*p[1]/p[2]}fw.value=w;fr.value=r;fire(fw);fire(fr);btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)})});btns.push(b);box.appendChild(b)});
+[fw,fr,$('#fdrift')].forEach(function(e){e.addEventListener(e.type==='range'?'input':'click',function(ev){if(ev.isTrusted||e.id==='fdrift')btns.forEach(function(x){x.setAttribute('aria-pressed','false')})})});
+/* ring */
+var ring=$('#ring'),cx=110,cy=110,R=62,segs=[];function pt(r,a){var t=(a-90)*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
+for(var i=0;i<16;i++){var p0=pt(R,i*22.5+2),p1=pt(R,(i+1)*22.5-2);segs.push(el('path',{class:'seg',d:'M'+p0[0]+' '+p0[1]+' A'+R+' '+R+' 0 0 1 '+p1[0]+' '+p1[1]},ring));var m=pt(R+19,i*22.5+11.25);el('text',{class:'gl',x:m[0],y:m[1]+3},ring).textContent=('000'+(i^(i>>1)).toString(2)).slice(-4)}
+var wm=el('circle',{class:'wm',r:6,cx:cx,cy:cy},ring),rm=el('circle',{class:'rm',r:6,cx:cx,cy:cy},ring),c1=el('text',{class:'ct',x:cx,y:cy-8},ring),c2=el('text',{class:'ct',x:cx,y:cy+8},ring),c3=el('text',{class:'ct',x:cx,y:cy+26,style:'font-size:9px;fill:var(--muted)'},ring);
+function gv(id,k){return (($(id).textContent.split(' / ')[k])||'0').trim()}
+function upd(){var w=parseInt(gv('#wp',0),2)||0,r=parseInt(gv('#rp',0),2)||0,n=(w-r)&15,a=pt(R-16,w*22.5+11.25),b=pt(R,r*22.5+11.25);
+ segs.forEach(function(s,i){s.classList.toggle('on',((i-r)&15)<n)});wm.setAttribute('cx',a[0]);wm.setAttribute('cy',a[1]);rm.setAttribute('cx',b[0]);rm.setAttribute('cy',b[1]);
+ c1.textContent='W '+gv('#wp',1);c2.textContent='R '+gv('#rp',1);c3.textContent=n===8?'FULL':n===0?'EMPTY':n+' of 8 used'}
+var mo=new MutationObserver(upd);['#wp','#rp'].forEach(function(s){mo.observe($(s),{childList:true,characterData:true,subtree:true})});upd();
+/* strip */
+var cv=$('#fstrip'),ctx=cv.getContext('2d'),LW=60,WIN=6,tl=0,last=0,ph=[0,0],lv=[0,0],ed=[[[0,0]],[[0,0]]],bus=[[[0,gv('#wp',1)]],[[0,gv('#rp',1)]]],flag=[[0,0]],fl=0;
+function busEv(){var a=gv('#wp',1),b=gv('#rp',1);if(a!==bus[0][bus[0].length-1][1])bus[0].push([tl,a]);if(b!==bus[1][bus[1].length-1][1])bus[1].push([tl,b])}
+new MutationObserver(busEv).observe($('#wp'),{childList:true,subtree:true,characterData:true});new MutationObserver(busEv).observe($('#rp'),{childList:true,subtree:true,characterData:true});
+function X(t){return LW+(t-(tl-WIN))/WIN*(560-LW-6)}
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function lane(a,y,col,txt){ctx.fillStyle=cssv('--muted');ctx.fillText(txt,2,y+4)}
+function clock(k,y,col){var e=ed[k];while(e.length>2&&e[1][0]<tl-WIN)e.shift();ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=1.6;var h=9,v=function(l){return y+(l?-h:h)};ctx.moveTo(Math.max(LW,X(e[0][0])),v(e[0][1]));
+ for(var i=1;i<e.length;i++){var x=Math.max(LW,X(e[i][0]));ctx.lineTo(x,v(e[i-1][1]));ctx.lineTo(x,v(e[i][1]))}ctx.lineTo(X(tl),v(e[e.length-1][1]));ctx.stroke()}
+function busl(k,y,col){var e=bus[k];while(e.length>2&&e[1][0]<tl-WIN)e.shift();for(var i=0;i<e.length;i++){var t0=e[i][0],t1=i+1<e.length?e[i+1][0]:tl,x0=Math.max(LW,X(t0)),x1=X(t1);if(x1-x0<2)continue;
+ ctx.beginPath();ctx.moveTo(x0+3,y);ctx.lineTo(x0+6,y-9);ctx.lineTo(x1-6,y-9);ctx.lineTo(x1-3,y);ctx.lineTo(x1-6,y+9);ctx.lineTo(x0+6,y+9);ctx.closePath();ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.stroke();if(x1-x0>40){ctx.fillStyle=cssv('--text');ctx.fillText(e[i][1],(x0+x1)/2-12,y+4)}}}
+function flags(y){var e=flag;while(e.length>2&&e[1][0]<tl-WIN)e.shift();for(var i=0;i<e.length;i++){var s=e[i][1];if(!s)continue;var x0=Math.max(LW,X(e[i][0])),x1=X(i+1<e.length?e[i+1][0]:tl);ctx.fillStyle=s===1?'#ff5470':'#8a90a0';ctx.globalAlpha=.8;ctx.fillRect(x0,y-7,Math.max(1,x1-x0),14);ctx.globalAlpha=1;if(x1-x0>34){ctx.fillStyle='#111';ctx.fillText(s===1?'FULL':'EMPTY',x0+4,y+4)}}}
+function frame(ms){var dt=Math.min(.1,(ms-last)/1000);last=ms;var panel=$('#p-fifo');
+ if(!panel.hidden){var tg=Math.max(.3,Math.min(6,Math.min(4/Math.min(+fw.value,+fr.value),40/Math.max(+fw.value,+fr.value))));WIN+=(tg-WIN)*.12;var run=$('#fpause').textContent==='Pause';if(run){tl+=dt;[fw,fr].forEach(function(s,k){ph[k]+=(+s.value)*dt;while(ph[k]>=.5){ph[k]-=.5;lv[k]^=1;ed[k].push([tl-0,lv[k]])}});
+   var s=$('#ffull').classList.contains('y')?1:$('#fempty').classList.contains('y')?2:0;if(s!==flag[flag.length-1][1])flag.push([tl,s])}
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,560,160);ctx.font='10px ui-monospace,Menlo,Consolas,monospace';
+  var a=cssv('--a1'),w=cssv('--text'),l=cssv('--line');ctx.strokeStyle=l;ctx.lineWidth=1;for(var g=0;g<=WIN;g++){var gx=X(tl-WIN+g);ctx.beginPath();ctx.moveTo(gx,4);ctx.lineTo(gx,156);ctx.stroke()}
+  lane(0,20,a,'wclk');lane(0,50,w,'rclk');lane(0,84,a,'wptr');lane(0,116,w,'rptr');lane(0,146,w,'flag');
+  clock(0,20,a);clock(1,50,w);busl(0,84,a);busl(1,116,w);flags(146)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+/* pipeline datapath */
+(function(){var host=$('#dp');if(!host)return;var s=el('svg',{viewBox:'0 0 780 340',role:'img','aria-label':'Five-stage datapath with forwarding, stall and flush paths'});host.appendChild(s);
+function bx(x,y,w,h,t,c){el('rect',{class:c||'bx',x:x,y:y,width:w,height:h,rx:3},s);if(t)el('text',{x:x+w/2,y:y+h/2+4},s).textContent=t}
+function path(d,c,id){return el('path',{class:c,d:d,id:id||''},s)}
+function tx(x,y,t,c){el('text',{class:c||'sm',x:x,y:y},s).textContent=t}
+['IF','ID','EX','MEM','WB'].forEach(function(n,i){tx([85,255,430,580,696][i],16,n,'')});
+bx(14,76,46,40,'PC');bx(82,76,70,40,'I-MEM');bx(206,76,100,44,'Reg file');bx(206,140,100,40,'Decode');bx(360,96,24,64,'mux');bx(398,96,74,64,'ALU');bx(530,96,90,64,'D-MEM');bx(676,96,40,64,'mux');bx(206,262,100,40,'Hazard unit');
+[[168,'IF/ID'],[332,'ID/EX'],[500,'EX/MEM'],[648,'MEM/WB']].forEach(function(r){bx(r[0],50,14,190,'','rg');tx(r[0]+7,44,r[1])});
+['M60 96H82','M152 96H168','M182 98H206','M306 98H332','M182 160H206','M306 160H332','M346 128H360','M384 128H398','M472 128H500','M514 128H530','M620 128H648','M662 128H676','M716 128H740V222H196V108H206'].forEach(function(d){path(d,'df')});
+var P={fm:path('M507 240V258H372V160','fw','dp-fm'),fw:path('M655 240V276H364V160','fw','dp-fw'),st1:path('M256 262V250H175V240','fw ctl','dp-s1'),st2:path('M206 282H37V116','fw ctl','dp-s2'),tk:path('M435 96V32H37V76','fw ctl','dp-tk'),fa:path('M337 32V50','fw ctl','dp-fa'),fb:path('M175 32V50','fw ctl','dp-fb')};
+tx(440,254,'EX/MEM → EX');tx(520,272,'MEM/WB → EX');tx(262,26,'branch target → PC');tx(112,278,'stall');
+var M=[85,255,430,580,696].map(function(x){return el('text',{class:'mn',x:x,y:330},s)});
+function ok(x){return x&&x.i!=null&&!x.b}
+function render(){var S=window.__pipeState;if(!S)return;var c=S.col,p=S.p,e=c[2],m=c[3],w=c[4],fm=null,fw=null;
+ if(ok(e)){var rs=p[e.i].rs;if(ok(m)&&p[m.i].rd&&p[m.i].k==='a'&&rs.indexOf(p[m.i].rd)>-1)fm=p[m.i].rd;if(ok(w)&&p[w.i].rd&&p[w.i].k!=='b'&&rs.indexOf(p[w.i].rd)>-1&&p[w.i].rd!==fm)fw=p[w.i].rd}
+ var stall=!!((c[0]&&c[0].h)||(c[1]&&c[1].h)),take=ok(e)&&p[e.i].k==='b',fl=!!((c[1]&&c[1].b==='flush')||(c[2]&&c[2].b==='flush'));
+ P.fm.classList.toggle('on',fm!==null);P.fw.classList.toggle('on',fw!==null);P.st1.classList.toggle('on',stall);P.st2.classList.toggle('on',stall);P.tk.classList.toggle('on',take||fl);P.fa.classList.toggle('on',fl);P.fb.classList.toggle('on',fl);
+ for(var r=0;r<5;r++){var x=c[r],t='',k='mn';if(x){if(x.b==='bubble'){t='bubble';k+=' s'}else if(x.b==='flush'){t='✕ '+(x.i!=null?p[x.i].m:'');k+=' x'}else{t=p[x.i].m;if(x.h)k+=' h'}}M[r].setAttribute('class',k);M[r].textContent=t}
+ var n=$('#dpnote');n.textContent=stall?'Stall: a load is in EX and the next instruction needs its result. The hazard unit freezes the PC and IF/ID and sends a bubble into EX.':take?'The branch resolves in EX and is taken, so the PC is redirected to the target and the two instructions behind it are flushed.':fl?'Flush: the wrong-path instructions are turned into bubbles.':(fm!==null||fw!==null)?'Forwarding: EX takes '+(fm!==null?'x'+fm+' from the EX/MEM register':'')+(fm!==null&&fw!==null?' and ':'')+(fw!==null?'x'+fw+' from the MEM/WB register':'')+' instead of waiting for the register file.':'No hazard in this cycle: every operand comes from the register file.'}
+document.addEventListener('pipe-render',render);render()})();
+})();</script></body>
 </html>
