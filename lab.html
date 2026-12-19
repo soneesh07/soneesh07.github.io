@@ -314,7 +314,7 @@ header nav{overflow:visible!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 12% -5%,rgba(255,107,74,.075),transparent 70%),radial-gradient(45% 40% at 100% 35%,rgba(180,190,220,.045),transparent 70%),radial-gradient(60% 45% at 0% 105%,rgba(255,107,74,.05),transparent 70%)}
 .bn{display:inline-block}.bn i{display:inline-block;font-style:normal;animation:bnin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms + .15s)}
 @keyframes bnin{from{opacity:0;translate:0 10px}}@keyframes bnwave{40%{translate:0 -4px;color:var(--a1)}}
-.brand:hover .bn i,.brand:focus-visible .bn i{animation:bnwave .55s ease both;animation-delay:calc(var(--i)*35ms)}
+
 .pgn a.pn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),rgba(255,107,74,.2),transparent 70%)}
 .pgn a.pn:hover::after{opacity:1}.pn>*{position:relative;z-index:1}
 @media(hover:none){.lit{border-color:var(--a1)!important;box-shadow:0 0 26px -10px var(--a1)!important}.pt.lit .tile{color:var(--a1)}.pt.lit .pf i{translate:6px 0}.pn.lit::after{opacity:1;--x:50%;--y:120%}
@@ -341,12 +341,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(prefers-reduced-motion:reduce){.dp .fw.on{animation:none}}
 </style><style>
 header.top{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%,rgba(255,255,255,0)),color-mix(in srgb,var(--bg) 42%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 28px -14px rgba(0,0,0,.6)}
-.bn.ready i{animation:none;opacity:1;translate:none}.brand:hover .bn.ready i,.brand:focus-visible .bn.ready i{animation:bnwave .55s ease both;animation-delay:calc(var(--i)*35ms)}
+.bn.ready i{animation:none;opacity:1;translate:none}.bn.ready.go i{animation:bnwave .55s ease both;animation-delay:calc(var(--i)*35ms)}
 .tw table{table-layout:fixed;width:100%}.tw td{overflow-wrap:anywhere}.tw td:nth-child(1){width:22%}.tw td:nth-child(2){width:30%}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.al.ext::after{content:"↗"}.al.ext:hover::after{translate:3px -3px}
 .pj .card{position:relative}.pj .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(255,107,74,.14),transparent 70%)}.pj .card:hover::after{opacity:1}
 #fdrift{display:none!important}
-</style></head>
+</style><style>.spd{display:inline-flex;align-items:center;gap:6px;margin-left:auto}.spd button{height:34px;min-width:50px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--muted);font:600 .85rem var(--mono);cursor:pointer;transition:border-color .2s,color .2s,background .2s}.spd button:hover{border-color:var(--a1);color:var(--text)}.spd button[aria-pressed=true]{border-color:var(--a1);color:var(--on);background:var(--a1)}#pspd::before{content:"Speed";color:var(--muted);font-size:.85rem;margin-right:4px}</style><style>.panels{position:relative;display:block;transition:height .4s cubic-bezier(.2,.7,.2,1)}
+.panels>.lab{grid-area:auto}.panels>.lab[hidden]{position:absolute;top:0;left:0;right:0}
+.spd{gap:10px}.spd input[type=range]{width:min(210px,40vw);accent-color:var(--a1)}.spd input[type=number]{width:72px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text);font:600 .9rem var(--mono);text-align:right}.spd input[type=number]:focus-visible{border-color:var(--a1)}
+.fbar{margin:6px 0 14px;padding:0 0 14px;border:0;border-bottom:1px solid var(--line)}.fbar .spd{margin-left:auto}#ureset{margin-left:auto}.prs.top{margin:6px 0 14px}</style><style>.panels{overflow-x:clip}@media(max-width:480px){.bt{width:28px;height:38px;font-size:.9rem}.bits{gap:4px}.ar{grid-template-columns:1.2rem minmax(0,1fr);gap:8px 10px}.ar output{grid-column:2}}.play{display:grid;grid-template-columns:minmax(0,572px) minmax(0,1fr);gap:28px;align-items:start}.pl-l{min-width:0}.pl-l p,.pl-l output{overflow-wrap:anywhere}.pl-l .pbar{flex-wrap:wrap}.play .dp{margin:0}.play .pl-r{position:sticky;top:84px}
+.pipe th{width:40px}.pipe td{width:55px;min-width:55px;height:40px;font-size:.68rem}.pl-l .pbar .spd{order:9;flex:1 0 100%;margin-left:0}.pl-l .spd input[type=range]{width:min(220px,50vw)}
+.dp text{font-size:14px}.dp .sm{font-size:11px}.dp .mn{font-size:14px}
+@media(min-width:1021px){.dp svg{min-width:0}}@media(max-width:1020px){.play{grid-template-columns:minmax(0,1fr)}.play .pl-r{position:static}.pipe{overflow-x:auto}.pipe th{width:52px}.pipe td{width:74px;min-width:74px;font-size:.74rem}}</style></head>
 <body>
 <header class="top">
  <div class="wrap bar">
@@ -377,10 +383,10 @@ header.top{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,
    <div class="ctl">
     <label>Write clock <input id="fw" type="range" min="1" max="20" step="0.1" value="10"><output id="fwo"></output></label>
     <label>Read clock <input id="fr" type="range" min="1" max="20" step="0.1" value="6"><output id="fro"></output></label>
-    <button class="btn sm" id="fpause" type="button">Pause</button>
     <button class="btn sm" id="fdrift" type="button" hidden>Set 100:101</button>
    </div>
    <div class="prs" id="fpre" role="group" aria-label="Clock ratio presets (write : read)"><span class="muted">Ratios from my testbench (write : read)</span></div>
+   <div class="pbar fbar" role="group" aria-label="Playback"><button class="btn sm" id="fpause" type="button">Pause</button><span class="muted">Playback speed</span><span class="spd" id="fspd"></span></div>
    <div class="cells" id="cells" aria-hidden="true"></div>
    <div class="fifo2"><figure class="ringf"><svg id="ring" viewBox="0 0 220 220" role="img" aria-label="Pointer ring: 16 pointer positions with the write and read pointers"></svg><figcaption>4-bit pointers count 0 to 15 around the ring. The extra top bit tells full (8 apart) from empty (equal).</figcaption></figure>
    <figure class="stripf"><canvas id="fstrip" width="1120" height="320" role="img" aria-label="Waveform strip of both clocks and both Gray-coded pointers"></canvas><figcaption>Clocks are drawn from the slider rates; the pointer lanes come from the live simulation.</figcaption></figure></div>
@@ -403,11 +409,11 @@ header.top{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,
      <button type="button" data-s="br" aria-selected="false">Taken branch</button>
     </div>
    </div>
-   <div class="pipe" id="pipe" aria-label="Pipeline diagram"></div>
-   <div class="pbar" role="group" aria-label="Playback controls"><button class="btn pri" id="pplay" type="button">Play</button><button class="btn" id="pstep" type="button">Step</button><button class="btn" id="preset" type="button">Reset</button></div>
+   <div class="play"><div class="pl-l"><div class="pipe" id="pipe" aria-label="Pipeline diagram"></div>
+   <div class="pbar" role="group" aria-label="Playback controls"><div class="spd" id="pspd" aria-label="Playback speed"></div><button class="btn pri" id="pplay" type="button">Play</button><button class="btn" id="pstep" type="button">Step</button><button class="btn" id="preset" type="button">Reset</button></div>
    <p class="sum" id="pcode"></p>
    <p class="sum" aria-live="polite" id="psum"></p>
-   <div class="dp" id="dp"></div><p class="sum" id="dpnote" aria-live="polite"></p>
+   </div><div class="pl-r"><div class="dp" id="dp"></div><p class="sum" id="dpnote" aria-live="polite"></p></div></div>
   </div>
 
   <div class="lab uart" id="p-uart" role="tabpanel" aria-labelledby="t-uart" hidden>
@@ -429,12 +435,12 @@ header.top{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,
   <div class="lab" id="p-alu" role="tabpanel" aria-labelledby="t-alu" hidden>
    <h3>An 8-bit ALU</h3>
    <p class="note">The same eight operations as my Verilog ALU, chosen by a 3-bit select. Click the bits of A and B to flip them, then pick an operation. Like the real design, the output is combinational: it changes the moment an input does, and results wrap to 8 bits.</p>
+   <div class="prs top" role="group" aria-label="Example inputs"><button class="btn sm" type="button" data-p="10,5">My test: A=10, B=5</button><button class="btn sm" type="button" data-p="255,1">Wrap-around: 255, 1</button><button class="btn sm" type="button" data-p="0,0">Clear</button><button class="btn sm" type="button" data-p="r">Random</button></div>
    <div class="ar"><b>A</b><div class="bits" id="alu-a"></div><output id="alu-ta"></output></div>
    <div class="ar" id="alu-rb"><b>B</b><div class="bits" id="alu-b"></div><output id="alu-tb"></output></div>
    <div class="ops" id="alu-ops" role="group" aria-label="Operation"></div>
    <div class="ar res"><b>Y</b><div class="bits" id="alu-y"></div><output id="alu-ty"></output></div>
    <p class="sum" id="alu-sum" aria-live="polite"></p>
-   <div class="prs" role="group" aria-label="Example inputs"><button class="btn sm" type="button" data-p="10,5">My test: A=10, B=5</button><button class="btn sm" type="button" data-p="255,1">Wrap-around: 255, 1</button><button class="btn sm" type="button" data-p="0,0">Clear</button><button class="btn sm" type="button" data-p="r">Random</button></div>
    <p><a class="al" href="alu.html">About the ALU project</a></p>
   </div>
 
@@ -470,7 +476,7 @@ tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.add
  $('#fdrift').addEventListener('click',function(){fw.value=10;fr.value=10.1;lab()});
  $('#fpause').textContent=paused?'Play':'Pause';
  var prev=0;function loop(t){var dt=Math.min(.1,(t-prev)/1000);prev=t;
-  if(!paused&&!$('#p-fifo').hidden){tw+=dt;tr+=dt;var pw=1/fw.value,pr=1/fr.value;
+  if(!paused&&!$('#p-fifo').hidden){var SPD=window.__fifoSpeed||1;tw+=dt*SPD;tr+=dt*SPD;var pw=1/fw.value,pr=1/fr.value;
    while(tw>=pw){tw-=pw;wtick()}while(tr>=pr){tr-=pr;rtick()}show()}
   requestAnimationFrame(loop)}
  show();requestAnimationFrame(loop);
@@ -508,7 +514,7 @@ tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.add
  $$('#scs button').forEach(function(b){b.addEventListener('click',function(){load(b.dataset.s)})});
  $('#pstep').addEventListener('click',function(){stop();step()});
  $('#preset').addEventListener('click',function(){load(cur)});
- $('#pplay').addEventListener('click',function(){if(timer){stop();return}if(shown>=cols.length)shown=1;this.textContent='Pause';timer=setInterval(function(){step();if(shown>=cols.length)stop()},650)});
+ $('#pplay').addEventListener('click',function(){if(timer){stop();return}if(shown>=cols.length)shown=1;this.textContent='Pause';timer=setInterval(function(){if(shown>=cols.length)shown=1;else shown++;render()},650/(window.__pipeSpeed||1))});
  load('fwd')})();
 
 /* UART */
@@ -542,7 +548,7 @@ new MutationObserver(upd).observe(nav,{attributes:true,subtree:true,attributeFil
 addEventListener('resize',upd);if(document.fonts)document.fonts.ready.then(upd);upd()})();</script><script>(function(){document.querySelectorAll('.tabs').forEach(function(t){var k=document.createElement('span');k.className='tink';t.appendChild(k);
 function go(){var a=t.querySelector('[aria-selected="true"]');if(!a)return;k.style.width=a.offsetWidth+'px';k.style.transform='translateX('+a.offsetLeft+'px)'}
 new MutationObserver(go).observe(t,{attributes:true,subtree:true,attributeFilter:['aria-selected']});addEventListener('resize',go);if(document.fonts)document.fonts.ready.then(go);go()})})();</script><script>(function(){var b=document.querySelector('.brand');if(!b)return;var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()})[0];if(!n)return;
-var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n);setTimeout(function(){w.classList.add('ready')},n.textContent.length*45+900)})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script><script>(function(){
+var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n);setTimeout(function(){w.classList.add('ready')},n.textContent.length*45+900);var lastL=w.lastChild;function go(){if(w.classList.contains('ready')&&!w.classList.contains('go'))w.classList.add('go')}b.addEventListener('pointerenter',go);b.addEventListener('focus',go);lastL.addEventListener('animationend',function(){if(!w.classList.contains('go'))return;w.classList.remove('go');if(b.matches(':hover')||document.activeElement===b)requestAnimationFrame(go)})})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script><script>(function(){
 var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg';
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function hex(v){return '0x'+('0'+v.toString(16).toUpperCase()).slice(-2)}
@@ -607,7 +613,7 @@ function busl(k,y,col){var e=bus[k];while(e.length>2&&e[1][0]<tl-WIN)e.shift();f
  ctx.beginPath();ctx.moveTo(x0+3,y);ctx.lineTo(x0+6,y-9);ctx.lineTo(x1-6,y-9);ctx.lineTo(x1-3,y);ctx.lineTo(x1-6,y+9);ctx.lineTo(x0+6,y+9);ctx.closePath();ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.stroke();if(x1-x0>40){ctx.fillStyle=cssv('--text');ctx.fillText(e[i][1],(x0+x1)/2-12,y+4)}}}
 function flags(y){var e=flag;while(e.length>2&&e[1][0]<tl-WIN)e.shift();for(var i=0;i<e.length;i++){var s=e[i][1];if(!s)continue;var x0=Math.max(LW,X(e[i][0])),x1=X(i+1<e.length?e[i+1][0]:tl);ctx.fillStyle=s===1?'#ff5470':'#8a90a0';ctx.globalAlpha=.8;ctx.fillRect(x0,y-7,Math.max(1,x1-x0),14);ctx.globalAlpha=1;if(x1-x0>34){ctx.fillStyle='#111';ctx.fillText(s===1?'FULL':'EMPTY',x0+4,y+4)}}}
 function frame(ms){var dt=Math.min(.1,(ms-last)/1000);last=ms;var panel=$('#p-fifo');
- if(!panel.hidden){var tg=Math.max(.3,Math.min(6,Math.min(4/Math.min(+fw.value,+fr.value),40/Math.max(+fw.value,+fr.value))));WIN+=(tg-WIN)*.12;var run=$('#fpause').textContent==='Pause';if(run){tl+=dt;[fw,fr].forEach(function(s,k){ph[k]+=(+s.value)*dt;while(ph[k]>=.5){ph[k]-=.5;lv[k]^=1;ed[k].push([tl-0,lv[k]])}});
+ if(!panel.hidden){var tg=Math.max(.3,Math.min(6,Math.min(4/Math.min(+fw.value,+fr.value),40/Math.max(+fw.value,+fr.value))));WIN+=(tg-WIN)*.12;var run=$('#fpause').textContent==='Pause';if(run){tl+=dt;[fw,fr].forEach(function(s,k){ph[k]+=(+s.value)*dt*(window.__fifoSpeed||1);while(ph[k]>=.5){ph[k]-=.5;lv[k]^=1;ed[k].push([tl-0,lv[k]])}});
    var s=$('#ffull').classList.contains('y')?1:$('#fempty').classList.contains('y')?2:0;if(s!==flag[flag.length-1][1])flag.push([tl,s])}
   ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,560,160);ctx.font='10px ui-monospace,Menlo,Consolas,monospace';
   var a=cssv('--a1'),w=cssv('--text'),l=cssv('--line');ctx.strokeStyle=l;ctx.lineWidth=1;for(var g=0;g<=WIN;g++){var gx=X(tl-WIN+g);ctx.beginPath();ctx.moveTo(gx,4);ctx.lineTo(gx,156);ctx.stroke()}
@@ -635,5 +641,14 @@ function render(){var S=window.__pipeState;if(!S)return;var c=S.col,p=S.p,e=c[2]
  for(var r=0;r<5;r++){var x=c[r],t='',k='mn';if(x){if(x.b==='bubble'){t='bubble';k+=' s'}else if(x.b==='flush'){t='✕ '+(x.i!=null?p[x.i].m:'');k+=' x'}else{t=p[x.i].m;if(x.h)k+=' h'}}M[r].setAttribute('class',k);M[r].textContent=t}
  var n=$('#dpnote');n.textContent=stall?'Stall: a load is in EX and the next instruction needs its result. The hazard unit freezes the PC and IF/ID and sends a bubble into EX.':take?'The branch resolves in EX and is taken, so the PC is redirected to the target and the two instructions behind it are flushed.':fl?'Flush: the wrong-path instructions are turned into bubbles.':(fm!==null||fw!==null)?'Forwarding: EX takes '+(fm!==null?'x'+fm+' from the EX/MEM register':'')+(fm!==null&&fw!==null?' and ':'')+(fw!==null?'x'+fw+' from the MEM/WB register':'')+' instead of waiting for the register file.':'No hazard in this cycle: every operand comes from the register file.'}
 document.addEventListener('pipe-render',render);render()})();
-})();</script></body>
+})();</script><script>(function(){function mk(id,key,after){var box=document.getElementById(id),r=document.createElement('input'),n=document.createElement('input'),x=document.createElement('span');
+r.type='range';r.min=.1;r.max=4;r.step=.05;r.value=1;r.setAttribute('aria-label','Playback speed');n.type='number';n.min=.1;n.max=4;n.step=.05;n.value='1';n.setAttribute('aria-label','Playback speed value');n.inputMode='decimal';x.textContent='×';
+function setv(v,fromBox){v=Math.min(4,Math.max(.1,+v||1));window[key]=v;r.value=v;if(!fromBox||document.activeElement!==n)n.value=String(+v.toFixed(2));if(after)after()}
+r.addEventListener('input',function(){setv(r.value)});n.addEventListener('input',function(){if(n.value!=='')setv(n.value,true)});n.addEventListener('blur',function(){setv(n.value)});
+n.addEventListener('keydown',function(e){if(e.key==='Enter')n.blur()});box.appendChild(r);box.appendChild(n);box.appendChild(x);window[key]=1}
+mk('pspd','__pipeSpeed',function(){var p=document.getElementById('pplay');if(p.textContent==='Pause'){p.click();p.click()}});mk('fspd','__fifoSpeed');
+/* panel height follows the active tab */
+var panels=document.querySelector('.panels'),last=panels.offsetHeight;function act(){return panels.querySelector('.lab:not([hidden])')}
+function fit(){var a=act();if(!a)return;var h=a.offsetHeight;panels.style.height=last+'px';void panels.offsetHeight;panels.style.height=h+'px';last=h;clearTimeout(fit.t);fit.t=setTimeout(function(){panels.style.height=''},450)}
+new MutationObserver(function(){requestAnimationFrame(fit)}).observe(panels,{attributes:true,subtree:true,attributeFilter:['hidden']});last=act()?act().offsetHeight:last})();</script></body>
 </html>
