@@ -339,6 +339,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .dp .fw.on{stroke:var(--a1);stroke-dasharray:14 6;animation:dpflow .7s linear infinite;filter:drop-shadow(0 0 3px var(--glow))}.dp .fw.on.ctl{stroke:#ff8a6b}
 @keyframes dpflow{to{stroke-dashoffset:-20}}.dp .mn{font:600 12px var(--mono);fill:var(--a1)}.dp .mn.h{fill:var(--muted)}.dp .mn.s,.dp .mn.x{fill:#ff5470}
 @media(prefers-reduced-motion:reduce){.dp .fw.on{animation:none}}
+</style><style>
+header.top{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%,rgba(255,255,255,0)),color-mix(in srgb,var(--bg) 42%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 28px -14px rgba(0,0,0,.6)}
+.bn.ready i{animation:none;opacity:1;translate:none}.brand:hover .bn.ready i,.brand:focus-visible .bn.ready i{animation:bnwave .55s ease both;animation-delay:calc(var(--i)*35ms)}
+.tw table{table-layout:fixed;width:100%}.tw td{overflow-wrap:anywhere}.tw td:nth-child(1){width:22%}.tw td:nth-child(2){width:30%}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.al.ext::after{content:"↗"}.al.ext:hover::after{translate:3px -3px}
+.pj .card{position:relative}.pj .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(255,107,74,.14),transparent 70%)}.pj .card:hover::after{opacity:1}
+#fdrift{display:none!important}
 </style></head>
 <body>
 <header class="top">
@@ -371,7 +378,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <label>Write clock <input id="fw" type="range" min="1" max="20" step="0.1" value="10"><output id="fwo"></output></label>
     <label>Read clock <input id="fr" type="range" min="1" max="20" step="0.1" value="6"><output id="fro"></output></label>
     <button class="btn sm" id="fpause" type="button">Pause</button>
-    <button class="btn sm" id="fdrift" type="button">Set 100:101</button>
+    <button class="btn sm" id="fdrift" type="button" hidden>Set 100:101</button>
    </div>
    <div class="prs" id="fpre" role="group" aria-label="Clock ratio presets (write : read)"><span class="muted">Ratios from my testbench (write : read)</span></div>
    <div class="cells" id="cells" aria-hidden="true"></div>
@@ -535,7 +542,7 @@ new MutationObserver(upd).observe(nav,{attributes:true,subtree:true,attributeFil
 addEventListener('resize',upd);if(document.fonts)document.fonts.ready.then(upd);upd()})();</script><script>(function(){document.querySelectorAll('.tabs').forEach(function(t){var k=document.createElement('span');k.className='tink';t.appendChild(k);
 function go(){var a=t.querySelector('[aria-selected="true"]');if(!a)return;k.style.width=a.offsetWidth+'px';k.style.transform='translateX('+a.offsetLeft+'px)'}
 new MutationObserver(go).observe(t,{attributes:true,subtree:true,attributeFilter:['aria-selected']});addEventListener('resize',go);if(document.fonts)document.fonts.ready.then(go);go()})})();</script><script>(function(){var b=document.querySelector('.brand');if(!b)return;var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()})[0];if(!n)return;
-var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n)})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script><script>(function(){
+var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n);setTimeout(function(){w.classList.add('ready')},n.textContent.length*45+900)})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script><script>(function(){
 var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg';
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function hex(v){return '0x'+('0'+v.toString(16).toUpperCase()).slice(-2)}

@@ -350,7 +350,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(hover:none){.lit{border-color:var(--a1)!important;box-shadow:0 0 26px -10px var(--a1)!important}.pt.lit .tile{color:var(--a1)}.pt.lit .pf i{translate:6px 0}.pn.lit::after{opacity:1;--x:50%;--y:120%}
 .pt:active,.pn:active,.labtile:active{transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){.bn i{animation:none}.brand:hover .bn i{animation:none}}
-</style></head>
+</style><style>
+header.top{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%,rgba(255,255,255,0)),color-mix(in srgb,var(--bg) 42%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 28px -14px rgba(0,0,0,.6)}
+.bn.ready i{animation:none;opacity:1;translate:none}.brand:hover .bn.ready i,.brand:focus-visible .bn.ready i{animation:bnwave .55s ease both;animation-delay:calc(var(--i)*35ms)}
+.tw table{table-layout:fixed;width:100%}.tw td{overflow-wrap:anywhere}.tw td:nth-child(1){width:22%}.tw td:nth-child(2){width:30%}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.al.ext::after{content:"↗"}.al.ext:hover::after{translate:3px -3px}
+.pj .card{position:relative}.pj .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(255,107,74,.14),transparent 70%)}.pj .card:hover::after{opacity:1}
+#fdrift{display:none!important}
+</style><style>.cl .card{position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}.cl a.card::before{content:"↗";position:absolute;right:16px;top:14px;color:var(--a1);opacity:.55;transition:translate .25s,opacity .25s}
+.cl a.card:hover,.cl a.card:focus-visible{border-color:var(--a1);box-shadow:0 0 26px -10px var(--a1)}.cl a.card:hover::before{translate:3px -3px;opacity:1}.cl a.card:hover span{color:var(--a1)}
+.cl .card::after,.labtile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),rgba(255,107,74,.14),transparent 70%)}.cl .card:hover::after,.labtile:hover::after{opacity:1}
+.labtile{position:relative;overflow:hidden}.labtile b{transition:color .25s}.labtile:hover b,.labtile:focus-visible b{color:var(--a1)}.labtile em{display:inline-block;transition:translate .25s,color .25s}.labtile:hover em,.labtile:focus-visible em{translate:8px 0;color:var(--a1)}
+.tl a.b.near{box-shadow:0 0 18px 0 var(--a1)!important;filter:brightness(1.1)}.tl a.b1.near,.tl a.b2.near{box-shadow:0 0 22px 3px color-mix(in srgb,var(--silver) 75%,transparent),0 0 3px var(--silver)!important}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -454,11 +465,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <h2 id="h-ct" class="rv">Let's talk</h2>
   <p class="lead rv">I'm looking for RTL design and design verification roles.</p>
   <div class="cl">
-   <a class="card rv" href="mailto:soneeshd314@gmail.com"><small>Email</small><span>soneeshd314@gmail.com</span></a>
+   <a class="card rv" href="https://mail.google.com/mail/?view=cm&fs=1&to=soneeshd314@gmail.com" target="_blank" rel="noopener noreferrer"><small>Email</small><span>soneeshd314@gmail.com</span></a>
    <a class="card rv" style="--d:.08s" href="https://github.com/soneesh07" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/soneesh07</span></a>
    <!-- LinkedIn: uncomment and add your URL
    <a class="card rv" href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener"><small>LinkedIn</small><span>Your name</span></a> -->
-   <div class="card rv" style="--d:.16s"><small>Location</small><span>Sullurpeta, Andhra Pradesh, India</span></div>
+   <a class="card rv" style="--d:.16s" href="https://www.google.com/maps/search/?api=1&query=Sullurpeta%2C+Andhra+Pradesh%2C+India" target="_blank" rel="noopener noreferrer"><small>Location</small><span>Sullurpeta, Andhra Pradesh, India</span></a>
   </div>
   <p class="rv" style="margin-top:22px"><button class="btn sm" id="copy" type="button">Copy email address</button></p>
  </div>
@@ -567,5 +578,8 @@ document.documentElement.classList.add('js');var io=new IntersectionObserver(fun
 function run(){t=0;var y=innerHeight*.35,cur=null;ids.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s.id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';var lk=window.navLock;if(lk){if(cur===lk)window.navLock=null;else cur=lk}
 navA.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur?'true':'false')});if(lab)lab.classList.toggle('on',cur==='lab')}
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run()})();</script><script>(function(){var b=document.querySelector('.brand');if(!b)return;var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()})[0];if(!n)return;
-var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n)})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script></body>
+var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n);setTimeout(function(){w.classList.add('ready')},n.textContent.length*45+900)})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script><script>(function(){document.querySelectorAll('.labtile,.cl .card').forEach(function(a){a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();a.style.setProperty('--x',e.clientX-r.left+'px');a.style.setProperty('--y',e.clientY-r.top+'px')})});
+var tl=document.querySelector('.tl');if(!tl)return;var bars=[].slice.call(tl.querySelectorAll('a.b')),cur=null;function set(b){if(b===cur)return;if(cur)cur.classList.remove('near');cur=b;if(b)b.classList.add('near')}
+tl.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var best=null,bd=1e9;bars.forEach(function(b){var r=b.getBoundingClientRect(),dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=b}});set(bd<300?best:null)});
+tl.addEventListener('pointerleave',function(){set(null)})})();</script></body>
 </html>
