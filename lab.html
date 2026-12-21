@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive lab | Dega Soneesh</title>
@@ -384,7 +384,20 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .spd,.pl-l .pbar .spd,.fbar .spd{margin-left:0!important;display:inline-flex;align-items:center;gap:10px;flex:1 1 auto}.spd input[type=range]{width:min(190px,100%);flex:0 1 190px}
 .fbar .muted{margin-left:4px}#ureset{margin-left:0}
 @media(max-width:1020px){.play{grid-template-columns:minmax(0,1fr)}.play .pl-r,.play .pl-l{order:0;position:static}.pipe{overflow-x:auto;scrollbar-width:none}.pipe::-webkit-scrollbar{display:none}.pipe th{width:44px}.pipe td{width:60px;min-width:60px;font-size:.68rem}}
-</style></head>
+</style><style>
+.js .brand:not(.bnr){color:transparent}
+</style><style>.wrap{width:min(1440px,calc(100% - 40px))}
+.play{grid-template-columns:minmax(0,1fr) 470px;gap:28px}.dp text{font-size:14px}.dp .sm{font-size:11px}.dp .mn{font-size:14px}
+@media(max-width:1020px){.play{grid-template-columns:minmax(0,1fr)}}</style><style>
+.fctl{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;padding:12px 14px;margin:10px 0 14px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025)}
+.fctl label{min-width:170px;flex:0 1 190px}.fctl label input{width:100%}.fplay{display:flex;align-items:center;gap:10px}.fspeed{display:flex;align-items:center;gap:12px;flex:1 1 300px;min-width:0}.fspeed .spd{flex:1 1 auto;min-width:0}.fspeed .spd input[type=range]{flex:1 1 auto;width:auto;min-width:80px}
+.kh{font:600 .72rem var(--mono);padding:3px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;color:var(--muted);background:var(--bg)}
+.spd>span{font:600 1.05rem var(--mono);color:var(--muted)}
+#scs{margin:0 0 12px!important}
+.pl-l .pbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pl-l .pbar .btn{width:100%;min-width:0;flex:none}
+.pl-l .pbar .spd{grid-column:1/-1;display:flex;align-items:center;gap:10px;width:100%}.pl-l .spd input[type=range]{flex:1 1 auto;width:auto;min-width:0}.pl-l .pbar .kn{grid-column:1/-1;margin:0;font-size:.8rem;color:var(--muted)}
+@media(max-width:640px){.fctl label{flex:1 1 100%}.fspeed{flex:1 1 100%}}
+</style><style>.dx{font:600 1.15rem var(--mono)}</style></head>
 <body>
 <header class="top">
  <div class="wrap bar">
@@ -412,13 +425,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 <div class="lab" id="p-fifo" role="tabpanel" aria-labelledby="t-fifo" hidden>
    <h3>Two clocks, one FIFO</h3>
    <p class="note">Write and read run on independent clocks. Pointers cross as Gray code through 2-flop synchronizers, so only one bit changes per step. Make the write clock faster to fill it, slower to drain it.</p>
-   <div class="ctl">
+   <div class="ctl fctl">
     <label>Write clock <input id="fw" type="range" min="0.5" max="20" step="0.01" value="10"><output id="fwo"></output></label>
     <label>Read clock <input id="fr" type="range" min="0.5" max="20" step="0.01" value="6"><output id="fro"></output></label>
+    <div class="fplay"><button class="btn sm" id="fpause" type="button">Pause</button><kbd class="kh" aria-hidden="true">Space</kbd></div>
+    <div class="fspeed"><span class="muted">Speed</span><span class="spd" id="fspd"></span></div>
     <button class="btn sm" id="fdrift" type="button" hidden>Set 100:101</button>
    </div>
    <div class="prs" id="fpre" role="group" aria-label="Clock ratio presets (write : read)"><span class="muted">Clock ratio (write : read)</span></div>
-   <div class="pbar fbar" role="group" aria-label="Playback"><button class="btn sm" id="fpause" type="button">Pause</button><span class="muted">Playback speed</span><span class="spd" id="fspd"></span></div>
    <div class="cells" id="cells" aria-hidden="true"></div>
    <div class="fifo2"><figure class="ringf"><svg id="ring" viewBox="0 0 220 220" role="img" aria-label="Pointer ring: 16 pointer positions with the write and read pointers"></svg><figcaption>4-bit pointers count 0 to 15 around the ring. The extra top bit tells full (8 apart) from empty (equal).</figcaption></figure>
    <figure class="stripf"><canvas id="fstrip" width="1120" height="320" role="img" aria-label="Waveform strip of both clocks and both Gray-coded pointers"></canvas><figcaption>Clocks are drawn from the slider rates; the pointer lanes come from the live simulation.</figcaption></figure></div>
@@ -434,14 +448,12 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
   <div class="lab" id="p-pipe" role="tabpanel" aria-labelledby="t-pipe">
    <h3>Five stages, three situations</h3>
    <p class="note">IF, ID, EX, MEM, WB. Pick a short program and step through it. Forwarding hides most dependencies, a load-use needs one stall, and a taken branch flushes the two wrong-path instructions. A toy example, so its cycle counts are not my measured CPI.</p>
-   <div class="ctl">
-    <div class="tabs" id="scs" style="margin:0" role="group" aria-label="Scenario">
+   <div class="play"><div class="pl-l"><div class="tabs" id="scs" role="group" aria-label="Scenario">
      <button type="button" data-s="fwd" aria-pressed="true" aria-selected="true">Forwarding</button>
      <button type="button" data-s="lu" aria-selected="false">Load-use stall</button>
      <button type="button" data-s="br" aria-selected="false">Taken branch</button>
     </div>
-   </div>
-   <div class="play"><div class="pl-l"><div class="pipe" id="pipe" aria-label="Pipeline diagram"></div>
+   <div class="pipe" id="pipe" aria-label="Pipeline diagram"></div>
    <div class="pbar" role="group" aria-label="Playback controls"><div class="spd" id="pspd" aria-label="Playback speed"></div><button class="btn pri" id="pplay" type="button">Play</button><button class="btn" id="pstep" type="button">Step</button><button class="btn" id="preset" type="button">Reset</button></div>
    <p class="sum" id="pcode"></p>
    <p class="sum" aria-live="polite" id="psum"></p>
@@ -580,7 +592,7 @@ new MutationObserver(upd).observe(nav,{attributes:true,subtree:true,attributeFil
 addEventListener('resize',upd);if(document.fonts)document.fonts.ready.then(upd);upd()})();</script><script>(function(){document.querySelectorAll('.tabs').forEach(function(t){var k=document.createElement('span');k.className='tink';t.appendChild(k);
 function go(){var a=t.querySelector('[aria-selected="true"]');if(!a)return;k.style.width=a.offsetWidth+'px';k.style.transform='translateX('+a.offsetLeft+'px)'}
 new MutationObserver(go).observe(t,{attributes:true,subtree:true,attributeFilter:['aria-selected']});addEventListener('resize',go);if(document.fonts)document.fonts.ready.then(go);go()})})();</script><script>(function(){var b=document.querySelector('.brand');if(!b)return;var n=[].slice.call(b.childNodes).filter(function(x){return x.nodeType===3&&x.textContent.trim()})[0];if(!n)return;
-var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n);setTimeout(function(){w.classList.add('ready')},n.textContent.length*45+900);var lastL=w.lastChild;function go(){if(w.classList.contains('ready')&&!w.classList.contains('go'))w.classList.add('go')}b.addEventListener('pointerenter',go);b.addEventListener('focus',go);lastL.addEventListener('animationend',function(){if(!w.classList.contains('go'))return;w.classList.remove('go');if(b.matches(':hover')||document.activeElement===b)requestAnimationFrame(go)})})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card,.info').forEach(function(e){io.observe(e)})})();</script><script>(function(){
+var w=document.createElement('span');w.className='bn';w.setAttribute('aria-hidden','true');n.textContent.split('').forEach(function(c,i){var s=document.createElement('i');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;w.appendChild(s)});b.replaceChild(w,n);b.classList.add('bnr');setTimeout(function(){w.classList.add('ready')},n.textContent.length*45+900);var lastL=w.lastChild;function go(){if(w.classList.contains('ready')&&!w.classList.contains('go'))w.classList.add('go')}b.addEventListener('pointerenter',go);b.addEventListener('focus',go);lastL.addEventListener('animationend',function(){if(!w.classList.contains('go'))return;w.classList.remove('go');if(b.matches(':hover')||document.activeElement===b)requestAnimationFrame(go)})})();</script><script>(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.pt,.pn,.labtile,.tl,.pj .card').forEach(function(e){io.observe(e)})})();</script><script>(function(){
 var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg';
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function hex(v){return '0x'+('0'+v.toString(16).toUpperCase()).slice(-2)}
@@ -706,5 +718,9 @@ function close(){document.documentElement.classList.remove('dopen');mb.setAttrib
 mb.addEventListener('click',function(){document.documentElement.classList.contains('dopen')?close():open()});sc.addEventListener('click',close);d.querySelector('.dx').addEventListener('click',close);
 addEventListener('keydown',function(e){if(e.key==='Escape')close()});addEventListener('resize',function(){if(innerWidth>640)close()});
 d.addEventListener('click',function(e){var a=e.target.closest('.dl a');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)==='#')window.navLock=h.slice(1);setTimeout(close,120)});
-new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current']});sync()})();</script></body>
+new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current']});sync()})();</script><script>(function(){
+[['p-pipe','riscv-processor.html','About the RISC-V project'],['p-fifo','cdc-bridge.html','About the CDC bridge project'],['p-uart','uart.html','About the UART project']].forEach(function(a){var p=document.getElementById(a[0]);if(!p||p.querySelector('a.al'))return;var w=document.createElement('p'),l=document.createElement('a');l.className='al';l.href=a[1];l.textContent=a[2];w.appendChild(l);p.appendChild(w)});
+
+addEventListener('keydown',function(e){if(e.code!=='Space'||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target,tag=t.tagName;if((tag==='INPUT'&&t.type!=='range')||/^(TEXTAREA|SELECT|BUTTON|A)$/.test(tag)||t.isContentEditable)return;
+ var b=document.querySelector('#p-fifo:not([hidden])')?document.getElementById('fpause'):document.querySelector('#p-pipe:not([hidden])')?document.getElementById('pplay'):null;if(!b)return;e.preventDefault();b.click()})})();</script></body>
 </html>
