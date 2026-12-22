@@ -413,6 +413,16 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 #fpre{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}#fpre .brk{flex:0 0 100%;height:0}#fpre .btn{height:36px;padding:0 12px;min-width:0}#fpre>.muted{margin-right:2px;white-space:nowrap}
 @media(max-width:1020px){.fcard{grid-template-columns:minmax(0,1fr)}.fc-l{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:480px){.fc-row:not(.mid){flex-direction:column;align-items:stretch}}
+</style><style>
+.lbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.lb-info{min-width:0}.lb-info .sum{margin:0 0 12px}.lb-ctl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lb-h{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lb-ctl .ctl{margin:0}.lb-ctl #uctl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}.lb-ctl #uctl label{min-width:0}.lb-ctl #uctl input{width:100%}.lb-ctl #ureset{grid-column:3;justify-self:end}
+.lb-ctl .ops{margin:0 0 6px;padding:0;border:0}.lb-ctl .prs{margin:0}
+@media(max-width:1020px){.lbar{grid-template-columns:minmax(0,1fr)}.lb-ctl{order:-1}.lb-ctl #uctl{grid-template-columns:minmax(0,1fr)}.lb-ctl #ureset{grid-column:1;justify-self:start}}
+/* FIFO: ratios on the left, clocks and playback on the right */
+.fcard{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}.fc-r{order:-1;border-right:1px solid var(--line)}.fc-l{border-right:0!important}
+@media(max-width:1020px){.fcard{grid-template-columns:minmax(0,1fr)!important}.fc-r{order:0;border-right:0}.fc-l{order:-1;border-bottom:1px solid var(--line)}}
 </style></head>
 <body>
 <header class="top">
@@ -485,7 +495,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
   <div class="lab uart" id="p-uart" role="tabpanel" aria-labelledby="t-uart" hidden>
    <h3>An 8-N-1 frame</h3>
    <p class="note">One start bit, eight data bits sent LSB first, no parity, one stop bit. The receiver detects the falling edge, waits half a bit to land in the middle of the start bit, then samples every full bit time (teal dots).</p>
-   <div class="ctl">
+   <svg id="usvg" viewBox="0 0 500 130" role="img" aria-label="UART waveform"></svg>
+   <div class="lbar"><div class="lb-info"><p class="sum" id="usum" aria-live="polite"></p><p class="sum" id="ubsum" aria-live="polite"></p></div><div class="lb-ctl"><div class="ctl">
     <label>Type one character (ASCII)<input id="uc" type="text" maxlength="1" value="A" aria-label="Character to transmit" autocomplete="off"></label>
    </div>
    <div class="ctl" id="uctl">
@@ -493,21 +504,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
     <label>Receiver sample point <input id="usamp" type="range" min="0" max="100" step="1" value="50"><output id="uso"></output></label>
     <label>Receiver clock error <input id="uerr" type="range" min="-8" max="8" step="0.5" value="0"><output id="ueo"></output></label>
     <button class="btn sm" id="ureset" type="button">Reset</button>
-   </div>
-   <svg id="usvg" viewBox="0 0 500 130" role="img" aria-label="UART waveform"></svg>
-   <p class="sum" id="usum" aria-live="polite"></p>
-   <p class="sum" id="ubsum" aria-live="polite"></p>
+   </div></div></div>
   </div>
   <div class="lab" id="p-alu" role="tabpanel" aria-labelledby="t-alu" hidden>
    <h3>An 8-bit ALU</h3>
-   <p class="note">The same eight operations as my Verilog ALU, chosen by a 3-bit select. Click the bits of A and B to flip them, then pick an operation. Like the real design, the output is combinational: it changes the moment an input does, and results wrap to 8 bits.</p>
-   <div class="prs top" role="group" aria-label="Example inputs"><button class="btn sm" type="button" data-p="10,5">My test: A=10, B=5</button><button class="btn sm" type="button" data-p="255,1">Wrap-around: 255, 1</button><button class="btn sm" type="button" data-p="0,0">Clear</button><button class="btn sm" type="button" data-p="r">Random</button></div>
-   <div class="ar"><b>A</b><div class="bits" id="alu-a"></div><output id="alu-ta"></output></div>
+   <p class="note">The same eight operations as my Verilog ALU, chosen by a 3-bit select. Click the bits of A and B to flip them, then pick an operation. Like the real design, the output is combinational: it changes the moment an input does, and results wrap to 8 bits.</p><div class="ar"><b>A</b><div class="bits" id="alu-a"></div><output id="alu-ta"></output></div>
    <div class="ar" id="alu-rb"><b>B</b><div class="bits" id="alu-b"></div><output id="alu-tb"></output></div>
-   <div class="ops" id="alu-ops" role="group" aria-label="Operation"></div>
    <div class="ar res"><b>Y</b><div class="bits" id="alu-y"></div><output id="alu-ty"></output></div>
-   <p class="sum" id="alu-sum" aria-live="polite"></p>
-   <p><a class="al" href="alu.html">About the ALU project</a></p>
+   <div class="lbar"><div class="lb-info"><p class="sum" id="alu-sum" aria-live="polite"></p><p><a class="al" href="alu.html">About the ALU project</a></p></div><div class="lb-ctl"><span class="lb-h">Operation</span><div class="ops" id="alu-ops" role="group" aria-label="Operation"></div><span class="lb-h">Try an example</span><div class="prs" role="group" aria-label="Example inputs"><button class="btn sm" type="button" data-p="10,5">My test: A=10, B=5</button><button class="btn sm" type="button" data-p="255,1">Wrap-around: 255, 1</button><button class="btn sm" type="button" data-p="0,0">Clear</button><button class="btn sm" type="button" data-p="r">Random</button></div></div></div>
   </div>
 
  </div>
@@ -743,7 +747,7 @@ mb.addEventListener('click',function(){document.documentElement.classList.contai
 addEventListener('keydown',function(e){if(e.key==='Escape')close()});addEventListener('resize',function(){if(innerWidth>640)close()});
 d.addEventListener('click',function(e){var a=e.target.closest('.dl a');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)==='#')window.navLock=h.slice(1);setTimeout(close,120)});
 new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current']});sync()})();</script><script>(function(){
-[['p-pipe','riscv-processor.html','About the RISC-V project'],['p-fifo','cdc-bridge.html','About the CDC bridge project'],['p-uart','uart.html','About the UART project']].forEach(function(a){var p=document.getElementById(a[0]);if(!p||p.querySelector('a.al'))return;var w=document.createElement('p'),l=document.createElement('a');l.className='al';l.href=a[1];l.textContent=a[2];w.appendChild(l);p.appendChild(w)});
+[['p-pipe','riscv-processor.html','About the RISC-V project'],['p-fifo','cdc-bridge.html','About the CDC bridge project'],['p-uart','uart.html','About the UART project']].forEach(function(a){var p=document.getElementById(a[0]);if(!p||p.querySelector('a.al'))return;var w=document.createElement('p'),l=document.createElement('a');l.className='al';l.href=a[1];l.textContent=a[2];w.appendChild(l);(p.querySelector('.lb-info')||p).appendChild(w)});
 
 addEventListener('keydown',function(e){if(e.code!=='Space'||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target,tag=t.tagName;if((tag==='INPUT'&&t.type!=='range')||/^(TEXTAREA|SELECT|BUTTON|A)$/.test(tag)||t.isContentEditable)return;
  var b=document.querySelector('#p-fifo:not([hidden])')?document.getElementById('fpause'):document.querySelector('#p-pipe:not([hidden])')?document.getElementById('pplay'):null;if(!b)return;e.preventDefault();b.click()})})();</script></body>
