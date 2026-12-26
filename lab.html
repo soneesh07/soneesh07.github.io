@@ -10,7 +10,7 @@
 <meta property="og:title" content="Interactive demos by Dega Soneesh: pipeline hazards, async FIFO and UART.">
 <meta property="og:description" content="Interactive demos by Dega Soneesh: pipeline hazards, async FIFO and UART.">
 <meta property="og:url" content="https://soneesh07.github.io/lab.html">
-<meta name="twitter:card" content="summary">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f0a500'/%3E%3Cstop offset='1' stop-color='%23e8743b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a1a2a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EDS%3C/text%3E%3C/svg%3E">
 <script>
 (function(){var t='dark';try{var s='dark';if(s==='light'||s==='dark')t=s}catch(e){}
@@ -261,10 +261,10 @@ h4{margin:0 0 4px;font:600 .9rem var(--font);color:var(--a1)}
 header .bar{max-width:none;width:100%;margin:0;padding-left:clamp(16px,2vw,32px);padding-right:clamp(16px,2vw,32px)}
 header .brand{margin-right:auto}
 </style>
-<meta property="og:image" content="https://soneesh07.github.io/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+
+
+
+
 <style>.pj{padding-top:40px}.pj h1{font-size:clamp(2rem,6vw,3.4rem);margin:12px 0}.pj .card{padding:24px;margin:24px 0;transform:none!important}.pj .card>*+*{margin-top:18px}.pgn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-block:24px 48px}.pj .bugs i{opacity:1!important;transform:none!important;animation:none!important}.short{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}</style><style>.art{max-width:68rem;margin:8px auto 24px;padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 .art svg{display:block;width:100%;max-width:640px;margin:auto;height:auto;fill:none;stroke:var(--muted);stroke-width:1.5}
 .art rect{fill:var(--panel)}.art rect.on{fill:var(--a1);stroke:var(--a1)}.art text{fill:var(--text);stroke:none;font:13px var(--mono);text-anchor:middle}
@@ -423,7 +423,24 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 /* FIFO: ratios on the left, clocks and playback on the right */
 .fcard{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}.fc-r{order:-1;border-right:1px solid var(--line)}.fc-l{border-right:0!important}
 @media(max-width:1020px){.fcard{grid-template-columns:minmax(0,1fr)!important}.fc-r{order:0;border-right:0}.fc-l{order:-1;border-bottom:1px solid var(--line)}}
-</style></head>
+</style><style>
+.simple{max-width:62rem;margin:18px 0 6px;padding:4px 0 4px 16px;border-left:3px solid var(--a1);font-size:1.05rem}.simple b{display:block;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--a1);margin-bottom:4px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 8px}.glance>div{padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.glance b{display:block;font:700 1.7rem/1.1 var(--head);color:var(--a1)}.glance span{display:block;margin-top:6px;color:var(--muted);font-size:.86rem;line-height:1.4}
+.wf{margin:0}.wf img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#18181c;box-shadow:0 0 36px -10px var(--a1)}.wf figcaption{margin-top:12px;color:var(--muted);font-size:.9rem;max-width:62rem}
+.sitefoot{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 30px;color:var(--muted);font-size:.9rem}.sf{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}.sfl{display:flex;flex-wrap:wrap;gap:8px 22px}.sfl a{color:var(--muted);transition:color .2s}.sfl a:hover{color:var(--text)}
+@media print{
+ :root{--bg:#fff;--text:#111;--muted:#444;--line:#bbb;--panel:#fff;--a1:#b8340f;--on:#fff;--glow:transparent}
+ html,body{background:#fff!important;color:#111!important}body::before,.hero::before{display:none!important}
+ header.top,#dash,.scrim,.menu,#scope,.sw,.pgn,.labtile,#prog,.tabs,.pbar,.fcard,.lb-ctl,#cvdlg,.skt,.dp,.ctl,.prs,.spd,.cg+p,.ccopy,.sig{display:none!important}
+ *{animation:none!important;transition:none!important;opacity:1!important;translate:none!important;box-shadow:none!important;text-shadow:none!important}
+ .rise,.rv,.step>*,.js .step>*{opacity:1!important;translate:none!important}
+ a{color:#111!important;text-decoration:none}.acts a::after,.cc::after,.al.ext::after{content:" (" attr(href) ")"!important;font-size:.75em;color:#444;opacity:1!important;position:static!important;background:none!important;border:0!important}
+ .card,.info,.glance>div,.simple,.wf,.cc,article{break-inside:avoid;background:#fff!important;border-color:#bbb!important}.art{background:#fff!important;border-color:#bbb!important}.art svg *{filter:none!important}
+ .wf img{filter:invert(1) hue-rotate(180deg);border-color:#bbb}h1,h2,h3{color:#111!important;background:none!important;-webkit-text-fill-color:#111!important}
+ .sitefoot{margin-top:24px}.wrap{width:auto!important;max-width:none!important}
+}
+</style><link rel="canonical" href="https://soneesh07.github.io/lab.html"><meta property="og:image" content="https://soneesh07.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <header class="top">
  <div class="wrap bar">
@@ -517,7 +534,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
  </div>
 </div>
 </section>
-</main>
+</main><footer class="sitefoot"><div class="wrap sf"><span>© 2026 Dega Soneesh</span><div class="sfl"><a href="#">Back to top ↑</a><a href="Dega_Soneesh_CV.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="https://github.com/soneesh07" target="_blank" rel="noopener noreferrer">GitHub</a></div><span>Last updated 22 Dec 2026</span></div></footer>
 <script>(function(){var r=document.documentElement,b=document.getElementById('theme');b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('theme-v2',t)}catch(e){}})})();</script>
 <script>(function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;

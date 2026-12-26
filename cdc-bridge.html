@@ -10,7 +10,7 @@
 <meta property="og:title" content="AXI4-Lite Slave with Async-FIFO CDC Bridge">
 <meta property="og:description" content="AXI4-Lite Slave with Async-FIFO CDC Bridge, a project by Dega Soneesh.">
 <meta property="og:url" content="https://soneesh07.github.io/cdc-bridge.html">
-<meta name="twitter:card" content="summary">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f0a500'/%3E%3Cstop offset='1' stop-color='%23e8743b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a1a2a'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EDS%3C/text%3E%3C/svg%3E">
 <script>
 (function(){var t='dark';try{var s='dark';if(s==='light'||s==='dark')t=s}catch(e){}
@@ -261,10 +261,10 @@ h4{margin:0 0 4px;font:600 .9rem var(--font);color:var(--a1)}
 header .bar{max-width:none;width:100%;margin:0;padding-left:clamp(16px,2vw,32px);padding-right:clamp(16px,2vw,32px)}
 header .brand{margin-right:auto}
 </style>
-<meta property="og:image" content="https://soneesh07.github.io/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+
+
+
+
 <style>.pj{padding-top:40px}.pj h1{font-size:clamp(2rem,6vw,3.4rem);margin:12px 0}.pj .card{padding:24px;margin:24px 0;transform:none!important}.pj .card>*+*{margin-top:18px}.pgn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-block:24px 48px}.pj .bugs i{opacity:1!important;transform:none!important;animation:none!important}.short{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}</style><style>.art{max-width:68rem;margin:8px auto 24px;padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 .art svg{display:block;width:100%;max-width:640px;margin:auto;height:auto;fill:none;stroke:var(--muted);stroke-width:1.5}
 .art rect{fill:var(--panel)}.art rect.on{fill:var(--a1);stroke:var(--a1)}.art text{fill:var(--text);stroke:none;font:13px var(--mono);text-anchor:middle}
@@ -370,12 +370,29 @@ html.dopen .dl a{opacity:1;translate:0 0;transition:opacity .45s ease calc(.07s*
 </style><style>.acts{justify-content:flex-end}</style><style>
 .js .brand:not(.bnr){color:transparent}
 </style><style>
-html.js :is(.pj .card>*,.info h2,.info p,.info li,.tw,.pj .story li,.acts .al):not(.in){opacity:0;translate:0 22px}
+html.js :is(.pj .card>*,.info h2,.info p,.info li,.tw,.pj .story li,.acts .al,.simple,.glance>div,.wf):not(.in){opacity:0;translate:0 22px}
 .pj .art{position:relative;overflow:hidden}.pj .art::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),rgba(255,107,74,.15),transparent 70%)}.pj .art:hover::after{opacity:1}
 .pj .art>*{position:relative;z-index:1}
 @media(hover:none){.pj .art.lit::after{opacity:1;--x:50%;--y:110%}}
 .acts .al.rise.in{transition:opacity .6s,translate .6s,border-color .25s,box-shadow .25s}
-</style><style>.dx{font:600 1.15rem var(--mono)}</style></head>
+</style><style>.dx{font:600 1.15rem var(--mono)}</style><style>
+.simple{max-width:62rem;margin:18px 0 6px;padding:4px 0 4px 16px;border-left:3px solid var(--a1);font-size:1.05rem}.simple b{display:block;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--a1);margin-bottom:4px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 8px}.glance>div{padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.glance b{display:block;font:700 1.7rem/1.1 var(--head);color:var(--a1)}.glance span{display:block;margin-top:6px;color:var(--muted);font-size:.86rem;line-height:1.4}
+.wf{margin:0}.wf img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#18181c;box-shadow:0 0 36px -10px var(--a1)}.wf figcaption{margin-top:12px;color:var(--muted);font-size:.9rem;max-width:62rem}
+.sitefoot{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 30px;color:var(--muted);font-size:.9rem}.sf{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}.sfl{display:flex;flex-wrap:wrap;gap:8px 22px}.sfl a{color:var(--muted);transition:color .2s}.sfl a:hover{color:var(--text)}
+@media print{
+ :root{--bg:#fff;--text:#111;--muted:#444;--line:#bbb;--panel:#fff;--a1:#b8340f;--on:#fff;--glow:transparent}
+ html,body{background:#fff!important;color:#111!important}body::before,.hero::before{display:none!important}
+ header.top,#dash,.scrim,.menu,#scope,.sw,.pgn,.labtile,#prog,.tabs,.pbar,.fcard,.lb-ctl,#cvdlg,.skt,.dp,.ctl,.prs,.spd,.cg+p,.ccopy,.sig{display:none!important}
+ *{animation:none!important;transition:none!important;opacity:1!important;translate:none!important;box-shadow:none!important;text-shadow:none!important}
+ .rise,.rv,.step>*,.js .step>*{opacity:1!important;translate:none!important}
+ a{color:#111!important;text-decoration:none}.acts a::after,.cc::after,.al.ext::after{content:" (" attr(href) ")"!important;font-size:.75em;color:#444;opacity:1!important;position:static!important;background:none!important;border:0!important}
+ .card,.info,.glance>div,.simple,.wf,.cc,article{break-inside:avoid;background:#fff!important;border-color:#bbb!important}.art{background:#fff!important;border-color:#bbb!important}.art svg *{filter:none!important}
+ .wf img{filter:invert(1) hue-rotate(180deg);border-color:#bbb}h1,h2,h3{color:#111!important;background:none!important;-webkit-text-fill-color:#111!important}
+ .sitefoot{margin-top:24px}.wrap{width:auto!important;max-width:none!important}
+}
+</style><link rel="canonical" href="https://soneesh07.github.io/cdc-bridge.html"><meta property="og:image" content="https://soneesh07.github.io/og/cdc-bridge.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <header class="top">
  <div class="wrap bar">
@@ -388,6 +405,7 @@ html.js :is(.pj .card>*,.info h2,.info p,.info li,.tw,.pj .story li,.acts .al):n
 <main class="pj"><div class="wrap">
 <nav class="sw" aria-label="Projects"><a href="cdc-bridge.html" aria-current="page">CDC bridge</a><a href="riscv-processor.html">RV32I CPU</a><a href="uart.html">UART</a><a href="sync-fifo.html">Sync FIFO</a><a href="alu.html">8-bit ALU</a></nav><p><a class="al back" href="index.html#projects">All projects</a></p>
 <h1>AXI4-Lite Slave with Async-FIFO CDC Bridge</h1><p class="date">Nov – Dec 2026</p>
+<p class="simple"><b>In simple terms</b>A chip often has parts that run on different clocks but still need to talk. This bridge carries AXI4-Lite bus traffic between two such parts, and its testbench found no mismatch in 64,487 checked transfers.</p><div class="glance" role="list" aria-label="Results at a glance"><div role="listitem"><b>14/14</b><span>injected bugs caught</span></div><div role="listitem"><b>64,487</b><span>transfers checked, 0 mismatches</span></div><div role="listitem"><b>17</b><span>SVA properties</span></div><div role="listitem"><b>8</b><span>clock ratios tested</span></div></div>
 <div class="art"><svg viewBox="0 0 400 130" role="img" aria-label="clk A drives the write side and clk B, below it, drives the read side of an async FIFO"><path class="f" d="M16 45v-16h9v16h9v-16h9v16h9v-16h9v16h9v-16h9v16h9v-16h9v16h9v-16h9v16h9H146V65H166"/><path class="f" d="M16 112v-16h13v16h13v-16h13v16h13v-16h13v16h13v-16h13v16h13H334V95" style="opacity:.55"/><path class="f" d="M255 65H284"/><rect class="cell" x="168" y="48" width="14" height="34" style="animation-delay:-3.2s"/><rect class="cell" x="185" y="48" width="14" height="34" style="animation-delay:-3.1s"/><rect class="cell" x="202" y="48" width="14" height="34" style="animation-delay:-3.0s"/><rect class="cell" x="219" y="48" width="14" height="34" style="animation-delay:-2.9s"/><rect class="cell" x="236" y="48" width="14" height="34" style="animation-delay:-2.8s"/><path class="g g2" pathLength="100" d="M255 65H284"/><path class="gclk" pathLength="100" style="--d:2.2s" d="M16 45v-16h9v16h9v-16h9v16h9v-16h9v16h9v-16h9v16h9v-16h9v16h9v-16h9v16h9H146V65H166"/><path class="gclk" pathLength="100" style="--d:3s" d="M16 112v-16h13v16h13v-16h13v16h13v-16h13v16h13v-16h13v16h13H334V95"/><rect class="box" x="286" y="35" width="96" height="60"/><circle class="pt" cx="284" cy="65" r="4"/><text x="334" y="62">16 regs</text><text x="334" y="80">AXI4-Lite</text><text x="211" y="40">async FIFO</text><text x="70" y="20" style="font-size:11px">clk A · write side</text><text x="68" y="90" style="font-size:11px">clk B · read side</text></svg><p class="muted" style="margin:10px 0 0;text-align:center;font-size:.9rem">The two clocks run at different, unrelated rates. The FIFO is what lets data cross between them safely.</p></div>
 <div class="card"><p>An async-FIFO clock-domain-crossing bridge (Gray-coded pointers, 2-flop synchronizers) carrying AXI4-Lite between asynchronous clocks, with a 16-register slave. Verified with a UVM 1.2 testbench on Questa: scoreboard, 17 SVA properties and functional coverage.</p>
     <div class="bugs" role="img" aria-label="14 of 14 injected bugs caught, 13 by UVM">
@@ -413,11 +431,11 @@ html.js :is(.pj .card>*,.info h2,.info p,.info li,.tw,.pj .story li,.acts .al):n
 </div></section>
 
 <section class="info"><h2>Five channels, five FIFOs</h2><p>Each AXI4-Lite channel crosses through its own FIFO, so every channel keeps its order.</p><ol class="stages"><li>AW · 35 bit</li><li>W · 36 bit</li><li>AR · 35 bit</li><li>B · 2 bit</li><li>R · 34 bit</li></ol></section><section class="info"><h2>What is inside</h2><ul><li>Gray-coded pointers with conservative full and empty flags</li><li>2-flop synchronizers and per-domain reset synchronizers</li><li>16 registers of 32 bits, with byte strobes and write-1-to-clear status</li><li>SLVERR for read-only and unmapped accesses</li><li>Write address and data accepted in either order, with back-pressure on every channel</li></ul></section><section class="info"><h2>Register map (first six)</h2><div class="tw"><table><tr><td>0x00</td><td>CTRL</td><td>read / write</td></tr><tr><td>0x04</td><td>STATUS</td><td>read only</td></tr><tr><td>0x08</td><td>DATA</td><td>read / write</td></tr><tr><td>0x0C</td><td>SCRATCH</td><td>read / write</td></tr><tr><td>0x10</td><td>ID</td><td>read only</td></tr><tr><td>0x14</td><td>COUNT</td><td>read only</td></tr></table></div></section><section class="info"><h2>Clock ratios tested</h2><ol class="stages"><li>1:1 with offset</li><li>2:1</li><li>1:2</li><li>5:3</li><li>3:5</li><li>10:1</li><li>1:10</li><li>100:101</li></ol></section><div class="wrap pgn"><a class="pn" href="alu.html"><small>Previous · 05 / 05</small><b>8-bit ALU</b><em>Jun 2026</em><span aria-hidden="true">←</span></a><a class="pn r" href="riscv-processor.html"><small>Next · 02 / 05</small><b>5-Stage Pipelined RV32I Processor</b><em>Aug – Dec 2026</em><span aria-hidden="true">→</span></a></div>
-</main>
+</main><footer class="sitefoot"><div class="wrap sf"><span>© 2026 Dega Soneesh</span><div class="sfl"><a href="#">Back to top ↑</a><a href="Dega_Soneesh_CV.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="https://github.com/soneesh07" target="_blank" rel="noopener noreferrer">GitHub</a></div><span>Last updated 22 Dec 2026</span></div></footer>
 <script>(function(){var r=document.documentElement,b=document.getElementById('theme');b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('theme-v2',t)}catch(e){}})})();</script>
 <script>(function(){if(!window.IntersectionObserver)return;document.documentElement.classList.add('js');
 var io=new IntersectionObserver(function(l){var n=0;l.forEach(function(e){if(e.isIntersecting){e.target.style.transitionDelay=(n++*70)+'ms';e.target.classList.add('in');io.unobserve(e.target)}})});
-document.querySelectorAll('.pj .card>*,.info h2,.info p,.info li,.tw,.pj .story li,.acts .al').forEach(function(el){el.classList.add('rise');io.observe(el)})})();</script><script>(function(){var nav=document.querySelector('header nav');if(!nav)return;var ink=document.createElement('span');ink.className='ink';nav.appendChild(ink);var hov=null,tm=0,file=location.pathname.split('/').pop();
+document.querySelectorAll('.pj .card>*,.info h2,.info p,.info li,.tw,.pj .story li,.acts .al,.simple,.glance>div,.wf').forEach(function(el){el.classList.add('rise');io.observe(el)})})();</script><script>(function(){var nav=document.querySelector('header nav');if(!nav)return;var ink=document.createElement('span');ink.className='ink';nav.appendChild(ink);var hov=null,tm=0,file=location.pathname.split('/').pop();
 function link(id){return id?nav.querySelector('a[href="#'+id+'"]'):null}
 function cur(){var a=nav.querySelector('a[aria-current="true"]');if(a)return a;if(/^(cdc|riscv|uart|sync|alu)/.test(file))return nav.querySelector('a[href$="#projects"]');if(file==='lab.html')return nav.querySelector('a[href$="#lab"]');return null}
 function to(a){if(!a){ink.style.opacity=0;return}ink.style.opacity=1;ink.style.width=a.offsetWidth+'px';ink.style.height=a.offsetHeight+'px';ink.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'}
